@@ -1,0 +1,10 @@
+# Proposed recipe, NOT a published or locally executed image.
+# For cross-machine bit reproducibility, record and then pin the ubuntu image digest.
+FROM ubuntu:22.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates python3.10 python3.10-venv python3-pip \
+    libx11-6 libexpat1 libgomp1 libstdc++6 \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /lab
+CMD ["bash"]

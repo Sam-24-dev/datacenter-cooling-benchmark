@@ -1,0 +1,3 @@
+# Versiones usadas para validar la reproducción desde agregados en este entorno.
+numpy==2.3.5
+matplotlib==3.10.8

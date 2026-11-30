@@ -1,0 +1,3 @@
+# Preserve the exact bytes covered by SHA256SUMS.txt on every platform.
+* -text
+results/2026-11-29/EPW_resumen_mensual.csv whitespace=cr-at-eol

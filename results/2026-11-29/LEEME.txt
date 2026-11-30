@@ -1,0 +1,6 @@
+Figuras de caracterización de datos de entrada del Grupo 7, no de control ni simulación.
+Earth: lectura directa del archivo original de Xiao–You en el commit fijado; 73 bloques de 120 horas (sin calendario explícito), agregados a seis decimales.
+EPW: lectura y cálculo de los archivos TMYx 2009–2023 ya disponibles en el proyecto, con sus hashes registrados en resumen.json. No son mediciones de un año calendario real.
+El archivo Singapur descargado y el del repositorio tienen bytes diferentes; la auditoría previa identificó una diferencia de cabecera y ninguna diferencia en celdas meteorológicas.
+Para regenerar desde datos originales, utiliza generar_figuras.py con los tres archivos de entrada; no incluye el CSV de terceros ni los EPW originales. Requiere Python, numpy y matplotlib. Se validó la ruta EPW y el renderizado de todas las figuras; no se ejecutó la ruta de regeneración completa desde Earth en el contenedor (se recuperó por el conector GitHub).
+No se ha ejecutado EnergyPlus ni entrenado un modelo en esta tarea.

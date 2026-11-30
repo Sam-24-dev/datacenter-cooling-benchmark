@@ -1,0 +1,11 @@
+# Historical pins verified from README/checkpoint; auxiliary packages were not pinned by the authors.
+# Resolve first with --dry-run --report; review and freeze the full resolution locally.
+numpy==2.1.1
+pandas==2.2.3
+gymnasium==0.29.1
+opyplus==2.0.7
+eppy
+xlsxwriter
+# The archived package imports pkg_resources; modern setuptools may remove it.
+# This is a proposed compatibility constraint, not an author-specified version.
+setuptools==70.3.0

@@ -1,0 +1,55 @@
+{
+  "fecha": "2026-11-29",
+  "alcance": "Caracterización de entradas, no resultados EnergyPlus ni de los controladores",
+  "Earth": {
+    "repositorio": "PEESEgroup/AI-Data-Center-Analysis",
+    "commit": "9ae176ba43835fe033defd7a43fe79c3aa79c9f2",
+    "ruta": "Data/AI Trace Data/Earth_hourly.csv",
+    "git_blob": "14a8c617cc2cdb5120d79e8ac05482cd6d751d42",
+    "sha256_en_inventario_previo": "6091f601f7d4f689f90f5cccb6e8e51e55ea8b47e4b3c22b294b6000a3873238",
+    "filas": 8760,
+    "min": 0.021048951048951048,
+    "media": 0.4963098337325148,
+    "max": 0.7669580419580414,
+    "desv_est_poblacional": 0.12982714631914277,
+    "fuera_de_0_1": 0,
+    "bloques_24h_distintos": 364,
+    "bloques_24h_totales": 365,
+    "nota": "Datos obtenidos directamente por API GitHub, agregados redondeados a 6 decimales transferidos para dibujar. El CSV original no se redistribuye."
+  },
+  "Singapur": {
+    "archivo": "SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.epw",
+    "sha256": "7db0f29857464a7ac2afb35e1e6f70d17bc0916fc15436ce7879f73ce36f6c94",
+    "estacion": "Singapore-Changi.Intl.AP",
+    "horas": 8760,
+    "temperatura_min_media_max_C": [
+      22.4,
+      27.950342465753426,
+      34.0
+    ],
+    "humedad_min_media_max_pct": [
+      49.0,
+      81.50821917808219,
+      100.0
+    ],
+    "ausentes_temperatura_humedad": 0
+  },
+  "Guayaquil": {
+    "archivo": "ECU_GY_Guayaquil-Olmedo.Intl.AP.842030_TMYx.2009-2023.epw",
+    "sha256": "2a6063b3138506573c5271f277e968447349c1dbefc8f9bc90a5ac03e07f692a",
+    "estacion": "Guayaquil-Olmedo.Intl.AP",
+    "horas": 8760,
+    "temperatura_min_media_max_C": [
+      19.0,
+      26.005490867579905,
+      34.0
+    ],
+    "humedad_min_media_max_pct": [
+      43.0,
+      74.85719178082192,
+      100.0
+    ],
+    "ausentes_temperatura_humedad": 0
+  },
+  "simulacion_ejecutada": false
+}
