@@ -41,7 +41,7 @@ The first result is the effect of changing **one fixed setpoint**, with the cool
 
 ## Quick start
 
-Git and Python 3.11 or later. No Docker, GPU, EnergyPlus or external data needed.
+Git and Python 3.11 or later. No Docker, GPU, EnergyPlus or external data needed. The commands below get `main`.
 
 ```bash
 git clone https://github.com/Sam-24-dev/datacenter-cooling-benchmark.git
@@ -53,9 +53,11 @@ python3 -m venv .venv
 
 On Windows use `py -m venv .venv` and `.\.venv\Scripts\python.exe`. On Ubuntu you may need `sudo apt install python3-venv`.
 
+To reproduce **the version cited in a paper**, run `git switch --detach COMMIT` right after `cd`, with the full commit it cites. To **review a pull request before it is merged**, run `git fetch origin pull/1/head` and `git switch --detach FETCH_HEAD`, with its number instead of `1`. In both cases `git rev-parse HEAD` must print the expected commit.
+
 The last command takes 4 to 8 minutes and must end with `0 FAIL, 0 ERROR`. `NOT_RUN` lines are checks that need the laboratory or another operating system, and each one says why. **Nothing starts a simulation when you clone, install or test.**
 
-To watch the control loop right away: `python examples/07_lazo_completo.py`.
+To watch the control loop right away: `.venv/bin/python examples/07_lazo_completo.py`.
 
 ## What can be reproduced
 
@@ -64,6 +66,7 @@ To watch the control loop right away: `python examples/07_lazo_completo.py`.
 | Figures, energy table, dataset plan and tests | Reproducible and verified | This repository |
 | Full input characterization from the original files | Reproducible and verified | Download the originals |
 | Exact plant of the pilots and episode input folder | Reproducible and verified, byte by byte | Download the originals |
+| Measuring the six pilots again from their engine output | Verified on a relocated copy of the evidence | Private laboratory evidence, not distributed |
 | Repeating a simulation | Documented, not verified outside the laboratory | EnergyPlus 23.1.0 on Linux and your own container |
 | Dataset, training and comparison | Pending | — |
 

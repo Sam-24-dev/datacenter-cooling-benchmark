@@ -6,13 +6,7 @@ Gracias por ayudar. Este proyecto es un trabajo académico en curso: lo más út
 
 ## Preparar
 
-```bash
-git clone https://github.com/Sam-24-dev/datacenter-cooling-benchmark.git
-cd datacenter-cooling-benchmark
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt      # Windows: .\.venv\Scripts\python.exe
-.venv/bin/python scripts/verificar.py
-```
+Sigue [primeros pasos](docs/EMPEZAR.md#elegir-la-copia-correcta), caso B: clonar `main`, instalar y verificar en Windows o Linux. Si revisas una propuesta sin fusionar, usa el caso A.
 
 ## Proponer un cambio
 

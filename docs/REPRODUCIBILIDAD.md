@@ -19,13 +19,13 @@ flowchart LR
 | RBC, supervisor, evaluador y muestras | Reproducible y verificado con datos sintéticos | `scripts/verificar.py`, `examples/` |
 | Caracterización desde los originales | Reproducible con entradas externas, verificado | `scripts/generar_figuras.py` |
 | Planta y entradas de los episodios | Reproducible con entradas externas, verificado | `scripts/derivar_planta.py`, `scripts/preparar_episodio.py` |
-| Medición de los seis pilotos | Parcialmente reproducible: exige evidencia del laboratorio | `tests/privadas` |
+| Medición de los seis pilotos | Verificado con una copia de la evidencia del laboratorio, que no es pública | `tests/privadas` |
 | Imagen y ejecución de un episodio | Documentado sin verificar | [infra](../infra/README.md#ejecutar-un-episodio) |
 | Dataset, calibración, predictor y comparación | Pendiente | — |
 
 ## Nivel 1. Solo con este repositorio
 
-Instala con los comandos del [README](../README.md#instalación-rápida). Las dos únicas dependencias directas son NumPy 2.3.5 y Matplotlib 3.10.8, que admiten Python 3.11 a 3.14. Los entornos comprobados están en [validación](VALIDACION.md).
+Consigue la [copia correcta](EMPEZAR.md#elegir-la-copia-correcta) e [instala](EMPEZAR.md#instalar-y-comprobar). En esta guía `python` es el intérprete del entorno virtual: `& $py` en PowerShell y `"$py"` en Linux. Las dos únicas dependencias directas son NumPy 2.3.5 y Matplotlib 3.10.8, que admiten Python 3.11 a 3.14. Los entornos comprobados están en [validación](VALIDACION.md).
 
 ### Un solo comando
 
@@ -90,13 +90,13 @@ Las pruebas dicen que el código hace lo especificado con datos **sintéticos**.
 ## Nivel 2. Con los originales externos
 
 1. Lee las [condiciones de cada fuente](../data/README.md#condiciones-de-uso). Descargarlas es decisión tuya.
-2. Descarga y comprueba. Solo se guarda lo que tenga la huella esperada:
+2. Descarga y comprueba:
 
    ```bash
    python scripts/verificar_fuentes.py data/raw --descargar
    ```
 
-   Sin `--descargar`, comprueba lo que ya tengas. Deben salir 8 `PASS`. `data/raw/` está fuera de Git.
+   Debe acabar en `COMPLETO: 10 de 10 comprobados`, con código de salida 0. Con cualquier otro final faltan entradas para los pasos siguientes. Si ya tienes los archivos, usa `--completo` en lugar de `--descargar`. Qué significa cada código: [datos externos](../data/README.md#conseguirlos).
 
 3. Rehaz la caracterización desde los datos horarios con el comando de [data/README.md](../data/README.md#rehacer-la-caracterización).
 
@@ -124,22 +124,70 @@ Los pasos 4 y 5 exigen que el resultado sea idéntico al del laboratorio y se de
 
 ### Regresión con los pilotos
 
-Solo para quien tenga evidencia del laboratorio. `G7_LAB`, la única variable de entorno del proyecto, apunta a esta carpeta:
+> **Esta parte necesita evidencia privada del laboratorio.** No se distribuye y no hace falta para nada de lo anterior. Sin ella, `verificar.py` la declara `NOT_RUN`. Aquí se documenta para quien la tenga y para que se sepa qué se comprobó.
+
+Vuelve a leer y a medir los seis pilotos desde sus salidas originales. La carpeta se puede copiar a otro equipo y a cualquier ruta. `G7_LAB`, la única variable de entorno del proyecto, dice dónde está:
 
 ```text
 <G7_LAB>/
   Earth_hourly.csv
-  dimensionamiento/      corrida de dimensionamiento: effective.json, planta y salidas
-  pilotos/C1 … T3/       ensayo.json, medicion.json, plant.epJSON, run/s/
-  avisos/                opcional: archivos .err de otras corridas
-  fuentes/               opcional: originales, para comparar la planta
+  dimensionamiento/        carpeta run/ref de la corrida que fijó los tamaños
+    effective.json, trajectory.json
+    …/plant.epJSON, …/output/eplusout.sql, .err, .end
+  pilotos/C1, C2, C3, T1, T2, T3/
+    freeze.json            qué se congeló antes de ejecutar, con sus huellas
+    ensayo.json, earth.json, plant.epJSON, runtime-lock.json, umbrales.json, signals.json
+    control_c.py, estados.py, rbc.py, trayectoria.py
+    *.epw, *.stat          solo en T1, T2 y T3
+    S_run/                 receipt.json, outputs.json, payload.py, plan.json, inspect-after.json
+    run/                   outputs.json, guard/, s/ con las salidas del motor
+    medicion.json, lectura.json, validacion/
+  referencias/<expediente>/   lo demás que anclan los pilotos, con sus subcarpetas
+  avisos/                  opcional: archivos .err de otras corridas
+  fuentes/                 opcional: los originales del nivel 2, para comparar la planta
 ```
+
+Copia las carpetas **enteras**. La cadena de huellas incluye cada archivo de `run/`, y uno de más o de menos la rompe. Ocupa unos 80 MB.
+
+**Qué va en `referencias/`.** Cada `freeze.json` ancla, con su ruta en el equipo de origen, entre 24 y 41 archivos anteriores. Son 45 distintos entre los seis pilotos. El evaluador usa esa ruta para saber qué archivo es, y lo busca en su lugar de esta carpeta:
+
+| Archivo anclado | Dónde se busca |
+|---|---|
+| La traza Earth | `Earth_hourly.csv` |
+| Salidas del dimensionamiento (`…/run/ref/…`) | `dimensionamiento/` |
+| Recibo, salidas, medición y lectura de un piloto anterior | `pilotos/<piloto>/` |
+| Los demás: 17 del expediente de dimensionamiento y 5 de la primera campaña de transferencia | `referencias/<expediente>/`, con el nombre original de la carpeta |
+
+Entre los últimos está el recibo de un primer intento de T3. No es el del piloto T3, y por eso no se busca en `pilotos/`.
+
+**Preparar y comprobar.** Copia o enlaza las carpetas y pregunta qué falta:
+
+```bash
+python scripts/diagnostico.py --laboratorio /ruta/a/la/evidencia
+```
+
+| Resultado por piloto | Significado | En el evaluador |
+|---|---|---|
+| `PASS` | Están la cadena y todas las anclas, y cada huella coincide | Control `cadena` superado |
+| `FALTA` | La evidencia está ausente o incompleta. Dice cuántas anclas faltan y cuáles | `SIN_RESOLVER` |
+| `DISTINTO`, «alterada» | Un archivo no conserva su huella, aunque se llame igual | `NO_VALIDO` |
+| `DISTINTO`, «ambigua» | Dos anclas con huellas distintas apuntan al mismo lugar | `SIN_RESOLVER` |
+
+De `medicion.json`, `lectura.json` y `validacion/` el diagnóstico solo mira que estén. Su contenido lo comprueba la regresión, que los recalcula.
+
+Ningún caso se acepta por el nombre: siempre decide la huella. `freeze.json` no se modifica.
+
+En el equipo de origen no hace falta `referencias/`: si un ancla no está en esta carpeta, se usa la original, con la misma huella exigida. El evaluador lo da por bueno, pero el diagnóstico lo marca como `FALTA`, porque esa copia no serviría en otro equipo. Un archivo alterado en la copia no se tapa con el original.
+
+Con todo en `PASS`, lanza la verificación completa:
 
 ```bash
 G7_LAB=/ruta/a/la/evidencia python scripts/verificar.py
 ```
 
-Abre los SQL en solo lectura y escribe en carpetas temporales.
+En PowerShell, `$env:G7_LAB = 'C:\ruta\a\la evidencia'` antes del comando y `Remove-Item Env:G7_LAB` al acabar. Abre los SQL en solo lectura y escribe en carpetas temporales.
+
+**Límites.** Demuestra que el código publicado mide lo mismo que midió el laboratorio. No repite ninguna simulación ni demuestra que los resultados físicos sean correctos.
 
 ## Nivel 3. Repetir una simulación
 

@@ -2,7 +2,13 @@
 
 Cada persona revisa una parte y deja comentarios en GitHub. Aprobar aquí significa que la publicación es clara y funciona. **No es la revisión formal del código del dataset ni autoriza ninguna simulación.**
 
-Los tres empiezan igual: clonar en una carpeta nueva, instalar y lanzar el comando único del [README](../README.md#instalación-rápida). Los comandos usan el `python` del entorno virtual, desde la raíz.
+## Antes de empezar, los tres
+
+1. **Consigue la rama de la propuesta, no `main`.** Sigue el [caso A de primeros pasos](EMPEZAR.md#a-revisar-la-propuesta-antes-de-fusionarla). Antes de la fusión, `main` contiene la versión de noviembre.
+2. **Confirma el commit.** `git rev-parse HEAD` debe dar el más reciente de la pestaña *Commits* del pull request. Anótalo: va en tu informe.
+3. [Instala y lanza la verificación](EMPEZAR.md#instalar-y-comprobar). Allí se explica cómo distinguir una ejecución completa de una interrumpida y qué significa `NOT_RUN`.
+
+En las tablas, `python` es el intérprete del entorno virtual: `& $py` en PowerShell y `"$py"` en Linux. Los comandos se lanzan desde la raíz, salvo que se indique `tests`.
 
 | Revisor | Parte |
 |---|---|
@@ -44,6 +50,7 @@ Desde `tests`:
 | `python -B -m unittest -v test_supervisor` | `OK` |
 | `python -B -m unittest -v test_adaptador_dataset` | `OK` |
 | `python -B -m unittest -v test_muestras` | `OK` |
+| `python -B -m unittest -v test_evidencia` | `OK`. Evidencia ausente, alterada o ambigua |
 
 Preguntas:
 
@@ -59,7 +66,7 @@ Prueba sugerida: en una copia, cambiar un umbral del RBC y comprobar que falla a
 
 **Es un error:** una regla que contradiga la metodología, un dato futuro que influya, o una prueba que pase con la regla rota.
 
-**Evidencia mínima:** la salida de las tres órdenes y la línea de código de cada duda.
+**Evidencia mínima:** la salida de esas órdenes y la línea de código de cada duda.
 
 ## Revisor 3. Metodología, medición y resultados
 
@@ -119,6 +126,16 @@ Problemas encontrados: (enlaces) / ninguno
 Limitaciones de mi revisión: (qué no miré o no pude ejecutar)
 Conclusión: apta / apta con cambios / no apta
 ```
+
+## GitHub Actions
+
+El repositorio trae un flujo, [`pruebas.yml`](../.github/workflows/pruebas.yml), que solo se lanza a mano. GitHub exige que el archivo esté en la rama por defecto para poder lanzarlo ([documentación oficial](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)). Por eso hay tres momentos:
+
+| Momento | Qué se hace | Estado |
+|---|---|---|
+| Antes de la primera fusión | Cada revisor ejecuta las pruebas en su equipo. Que no haya resultados en *Actions* es lo esperado | Esta revisión |
+| Después de fusionar en `main` | Una persona con permiso de escritura lo lanza en *Actions* → *Pruebas portables* → *Run workflow* | Pendiente |
+| Más adelante | Que corra solo en cada pull request, añadiendo `pull_request:` | Decisión del equipo. No está activado |
 
 ## Qué no es esta revisión
 

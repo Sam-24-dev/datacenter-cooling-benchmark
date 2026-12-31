@@ -87,7 +87,7 @@ python scripts/transferencia.py
 
 ## F. Dimensionamiento y autoridad
 
-- [dimensionamiento.csv](../results/2026-12-29/dimensionamiento.csv): tamaño de los equipos antes y después de corregir la carga de diseño.
+- [dimensionamiento.csv](../results/2026-12-29/dimensionamiento.csv): tamaño de los equipos antes y después de corregir la carga de diseño, de 0,3577 (primera hora de Earth) a 1.
 - [autoridad.csv](../results/2026-12-29/autoridad.csv): respuesta de la planta al mover cada consigna.
 
 Salen de salidas del laboratorio y no hay un comando que las rehaga desde aquí. Su lectura está en los [resultados](../results/2026-12-29/README.md#4-dimensionamiento).

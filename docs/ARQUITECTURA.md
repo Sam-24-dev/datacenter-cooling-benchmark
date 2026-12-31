@@ -104,7 +104,8 @@ a = (consigna − lo) / (hi − lo), recortada a [0, 1] y redondeada a 32 bits
 - **Carpeta plana.** Los módulos se importan por su nombre, como en el laboratorio. Así, 13 de los 22 archivos se publican byte a byte.
 - **Nada ocurre al importar.** Ningún módulo lee evidencia, abre procesos ni usa la red. Lo comprueba `tests/test_repositorio.py`.
 - **La acción es de 32 bits.** El motor recibe números de 32 bits, así que el código redondea igual antes de comparar.
-- **Lo dudoso no se acepta.** Si falta una prueba o no cuadra, la lectura es `SIN_RESOLVER`.
+- **Lo dudoso no se acepta.** Si falta evidencia, la lectura es `SIN_RESOLVER`. Si está y no cuadra, `NO_VALIDO`.
+- **La evidencia se puede mover.** Los pilotos guardan rutas del equipo donde se congelaron. `evaluar_c.ubicar` las traduce a su lugar en la copia y la huella decide. Así no hay que tocar la evidencia: véase la [regresión](REPRODUCIBILIDAD.md#regresión-con-los-pilotos).
 - **Los avisos se reconocen enteros.** Un aviso del motor solo se exceptúa si todas sus líneas son conocidas. Una línea nueva detiene la lectura: véase [limitaciones](LIMITACIONES.md#avisos-del-motor).
 - **Sin dependencias de más.** El código científico usa la biblioteca estándar. NumPy solo genera el plan y Matplotlib solo dibuja.
 

@@ -8,7 +8,7 @@ Cómo es el entorno que ejecutó los pilotos, cómo rehacer sus entradas y qué 
 
 | Pieza | Estado | Cómo |
 |---|---|---|
-| Archivos originales | Verificado | `python scripts/verificar_fuentes.py data/raw --descargar` |
+| Archivos originales | Verificado | `python scripts/verificar_fuentes.py data/raw --descargar`. Falla si no quedan todos |
 | Planta de dimensionamiento y de los pilotos | Verificado: idénticas byte a byte a las del laboratorio | `python scripts/derivar_planta.py` |
 | Carpeta de entradas de un episodio | Verificado: planta, carga, señales y ensayo idénticos en los seis pilotos | `python scripts/preparar_episodio.py` |
 | Paquete de EnergyPlus | Huella comprobada con la publicada por el proyecto | Descarga oficial |
@@ -49,9 +49,11 @@ EnergyPlus tiene licencia propia: véase el [aviso de terceros](../THIRD_PARTY_N
 | `medidor_repetido` | Se quita un medidor eléctrico duplicado | El adaptador ya lo pide |
 | `senales` | Las salidas son las de `signals.json`, más siete de diagnóstico | Medir lo que hace falta y nada más |
 | `dia_de_dimensionamiento` | Un día de 2025 | Corrida para dimensionar |
-| `carga_de_diseno` | `ITE_Set` pasa de 0,45 a 1 | Con 0,45, los equipos se dimensionaban para menos de la mitad de la carga publicada |
+| `carga_de_diseno` | `ITE_Set` pasa de 0,45 a 1 | Dimensionar con la carga completa, el valor que usa el modelo de evaluación de Xiao–You. Véase la nota |
 | `singapur` | Ubicación y días de diseño de Singapur, tomados del DDY | El modelo original está situado en Sídney |
 | `avisos_detallados` | El motor escribe el detalle de cada aviso | El evaluador los clasifica |
+
+**Nota sobre la carga de diseño.** 0,45 es el valor del archivo de partida, donde la carga la fijaba el programa aleatorio que `carga_reproducible` sustituye. No es el valor con el que se dimensionó la planta que los resultados llaman `antes`: aquella llevaba 0,3577, la primera hora de Earth. Los cuatro valores que intervienen están en los [resultados](../results/2026-12-29/README.md#4-dimensionamiento).
 
 Para cada episodio, `episodio` cambia además los pasos por hora (de 1 a 4) y los días. En Guayaquil la planta es la misma y cambian solo EPW y STAT.
 
@@ -65,6 +67,12 @@ python scripts/derivar_planta.py data/raw ../dia66.epJSON --dia-inicial 66 --dia
 | Dimensionamiento | `4cafb584e76b3ab13a4b74d15d87cac6ccf6d28bba89f5700e5385a3d6864fee` |
 | Días 66–68: C1, T1, T2 y T3 | `1eb97129f0b3ac0f2bf95554cbca09ea96eeedbe20b93d74c1dcbac4b11c8f8a` |
 | Días 129–131: C2 y C3 | `fcf800b62317c2bc1ff8abd9d78efb5bd3b318c1a3a98af9100c7a2286a4eac7` |
+
+La planta de dimensionamiento tiene una segunda huella en la evidencia del laboratorio, `88ca16093412ea8a73bdeccca7f67ec714f50ac776b5be00877bfcf868751b8e`. Es el mismo JSON escrito con cuatro espacios de sangría en vez de dos: la copia que leyó el motor. Se obtiene de la primera sin tocar la evidencia:
+
+```bash
+python -c "import hashlib, json; print(hashlib.sha256(json.dumps(json.load(open('../dimensionamiento.epJSON')), indent=4).encode()).hexdigest())"
+```
 
 El programa rechaza originales con otra huella y falla si una planta conocida no sale idéntica. La planta derivada contiene material de terceros: no la publiques.
 

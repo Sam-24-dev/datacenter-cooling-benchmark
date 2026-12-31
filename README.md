@@ -43,6 +43,8 @@ El primer resultado es el efecto de cambiar **una consigna fija**, con la torre 
 
 Se necesita Git y Python 3.11 o posterior. No hacen falta Docker, GPU, EnergyPlus ni datos externos.
 
+> Estos comandos bajan `main`. **Si revisas un pull request o buscas la versión que cita un artículo, necesitas otra copia:** los tres casos están en [primeros pasos](docs/EMPEZAR.md#elegir-la-copia-correcta).
+
 Windows PowerShell:
 
 ```powershell
@@ -65,10 +67,10 @@ python3 -m venv .venv
 
 El último comando tarda entre 4 y 8 minutos y debe acabar con `0 FAIL, 0 ERROR`. Los `NOT_RUN` son comprobaciones que necesitan el laboratorio u otro sistema operativo, y cada uno explica por qué. **Nada arranca una simulación al clonar, instalar o probar.**
 
-Para ver el control en acción sin esperar:
+Para ver el control en acción sin esperar, con el Python del entorno (`.\.venv\Scripts\python.exe` en Windows):
 
 ```bash
-python examples/07_lazo_completo.py
+.venv/bin/python examples/07_lazo_completo.py
 ```
 
 ## Qué se puede reproducir
@@ -78,6 +80,7 @@ python examples/07_lazo_completo.py
 | Figuras, tabla de energía, plan del dataset y pruebas | Reproducible y verificado | Este repositorio |
 | Caracterización completa desde los originales | Reproducible y verificado | Descargar los originales |
 | Planta exacta de los pilotos y carpeta de entradas | Reproducible y verificado, byte a byte | Descargar los originales |
+| Volver a medir los seis pilotos desde sus salidas | Verificado con una copia trasladada de la evidencia | Evidencia privada del laboratorio, que no se distribuye |
 | Repetir una simulación | Documentado, sin verificar fuera del laboratorio | EnergyPlus 23.1.0 en Linux y un contenedor propio |
 | Dataset, entrenamiento y comparación | Pendiente | — |
 

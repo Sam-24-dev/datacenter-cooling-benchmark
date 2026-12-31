@@ -28,7 +28,8 @@ El [diagrama histórico](figures/metodologia.png) del 29/11/2026 resume las mism
 - Planta de referencia Xiao–You sobre EnergyPlus 23.1.0, con la carga horaria Earth y los climas de Singapur y Guayaquil.
 - 4 pasos de zona por hora. Una decisión por hora.
 - Los dos controladores comparten planta, adaptador, límites y protecciones. Solo cambia el módulo que decide.
-- La planta se dimensiona con la carga publicada y los días de diseño de Singapur en los dos climas. En Guayaquil cambian solo los archivos climáticos.
+- La planta se dimensiona con la carga completa (utilización 1) y los días de diseño de Singapur en los dos climas. En Guayaquil cambian solo los archivos climáticos.
+- La carga Earth se aplica después: la primera hora del episodio durante el calentamiento y, desde ahí, el valor de cada hora. No interviene en el tamaño de los equipos.
 
 | Canal | Envolvente | Cambio máximo por hora | Valor inicial |
 |---|---|---:|---:|

@@ -10,22 +10,23 @@ Orden: `python scripts/verificar.py`, en copias limpias, en carpetas con espacio
 
 | Entorno | PASS | FAIL | ERROR | NOT_RUN |
 |---|---:|---:|---:|---:|
-| Windows 11, Python 3.11.9 | 286 | 0 | 0 | 4 |
-| Windows 11, Python 3.14.0 | 286 | 0 | 0 | 4 |
-| Ubuntu 24.04 en WSL, Python 3.12.3 | 301 | 0 | 0 | 2 |
+| Windows 11, Python 3.11.9 | 305 | 0 | 0 | 4 |
+| Windows 11, Python 3.14.0 | 305 | 0 | 0 | 4 |
+| Ubuntu 24.04 en WSL, Python 3.12.3 | 320 | 0 | 0 | 2 |
 
 - **No ejecutado en Windows:** registro de arranques y barrido (necesitan Linux), regresión privada y simulación.
 - **No ejecutado en Linux:** regresión privada y simulación.
-- En Python 3.11 se ejecutó dos veces seguidas en la misma copia, con dos informes fuera del árbol: mismo resultado y repositorio íntegro después.
+- En Windows con Python 3.11 y en Linux se ejecutó dos veces seguidas en la misma copia, con dos informes fuera del árbol: mismo resultado y repositorio íntegro después.
+- Con la evidencia privada hay 26 pruebas más. Pasan en Windows y en Linux.
 - Las cifras cuentan también la integridad, la tabla de energía y las figuras.
 - No se ha probado en macOS, ni con Python 3.12 en Windows, ni con otras versiones de las dependencias.
-- El flujo de GitHub Actions es una propuesta. **No se ha ejecutado en GitHub.**
+- El flujo de GitHub Actions es una propuesta. **No se ha ejecutado en GitHub**, y no se puede lanzar a mano hasta que esté en `main`.
 
 ### Reconstrucción desde los originales
 
 | Comprobación | Resultado |
 |---|---|
-| Descarga de los ocho originales desde sus proveedores | Las ocho huellas coinciden |
+| Descarga de los ocho originales y los dos ZIP desde sus proveedores | Las huellas coinciden, también dentro de los ZIP |
 | Caracterización completa de carga y clima | Mismos valores publicados. La tabla climática, idéntica byte a byte |
 | Planta de dimensionamiento, días 66–68 y días 129–131 | Idénticas byte a byte a las del laboratorio |
 | Entradas de los seis pilotos | Planta, carga, señales y definición del ensayo idénticas. El código del control es posterior al que los ejecutó |
@@ -33,11 +34,12 @@ Orden: `python scripts/verificar.py`, en copias limpias, en carpetas con espacio
 
 ### Equivalencia con el laboratorio
 
-Comprobada en solo lectura sobre los seis pilotos reales:
+Comprobada en solo lectura sobre los seis pilotos reales, en una copia de la evidencia situada en otra ruta. En Windows las rutas de origen no existen; en Linux se ocultaron durante la prueba.
 
 - La medición recalculada con el código publicado coincide en todos los campos con la que guardó el laboratorio.
 - Las cuatro energías del contraste de condensación, recalculadas desde los SQL, coinciden con la tabla publicada.
 - Los seis pilotos se leen como `VALIDO`.
+- Cada piloto se acredita como lo hacía el laboratorio: se recalcula, y los posteriores anclan sus archivos. La planta de dimensionamiento publicada y la que leyó el motor son el mismo JSON con otra sangría.
 - El reconocimiento de avisos del motor da lo mismo que el código del laboratorio sobre 32 archivos de avisos reales: 6.186 bloques y 4.176 variantes alteradas, sin diferencias.
 
 Quien tenga la evidencia puede repetirlo con `G7_LAB`: véase la [guía](REPRODUCIBILIDAD.md#regresión-con-los-pilotos).

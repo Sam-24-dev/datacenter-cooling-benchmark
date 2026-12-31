@@ -65,9 +65,18 @@ C3 fue la primera prueba del RBC en lazo cerrado. Consumió 313,868 GJ frente a 
 
 [dimensionamiento.csv](dimensionamiento.csv) compara la planta antes y después de corregir la carga de diseño.
 
-- **Error encontrado:** la planta se dimensionaba con la primera hora de la traza Earth y no con la carga publicada. El terminal de aire quedaba en 487 m³/s, unos 586 kg/s, y el motor registró 45 incidencias de convergencia.
+Intervienen cuatro valores de carga que no se deben confundir. Todos son `ITE_Set`, la utilización que lee la planta:
+
+| Dónde | Valor | Papel |
+|---|---|---|
+| Archivo original de Xiao–You, `Baseline_DC.epJSON` | 0,45 | Punto de partida. Allí la carga la genera un programa aleatorio. El modelo de evaluación de los mismos autores trae 1 |
+| Planta de los primeros ensayos con la carga Earth, columna `antes` | 0,35765734265734284 | Primera hora de Earth. Se usó en el dimensionamiento y en el calentamiento |
+| Planta corregida, columna `despues` | 1 | Solo durante el dimensionamiento |
+| Calentamiento y operación de los pilotos | La carga Earth de cada hora; en el calentamiento, la primera del episodio | La escribe el adaptador por la API. No cambia los tamaños |
+
+- **Error encontrado:** la planta se dimensionaba con la primera hora de la traza Earth y no con la carga completa. El terminal de aire quedaba en 487 m³/s, unos 586 kg/s, y el motor registró 45 incidencias de convergencia en un ensayo que pedía hasta 600 kg/s.
 - Primero se probó un techo de aire de 580 kg/s, que las eliminó en un episodio. Al corregir el dimensionamiento, el terminal pasó a 1382 m³/s y las incidencias también fueron cero. **El techo de 580 kg/s se retiró y no es una restricción vigente.**
-- El arranque corregido cambió a la vez el dimensionamiento y el calentamiento. No separa el efecto de cada parte.
+- El arranque corregido cambió a la vez el dimensionamiento y el calentamiento. No separa el efecto de cada parte. Que el tamaño siga a la carga de diseño sí está apoyado aparte: entre dos ensayos con 0,5 y 0,3577 y el mismo programa de carga, el terminal cambió en una razón de 1,3978 y la carga, de 1,3980.
 
 ## 5. Autoridad y sincronización
 

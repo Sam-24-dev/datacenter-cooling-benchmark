@@ -8,15 +8,25 @@ Ningún dato original está en el repositorio. Aquí se dice qué son, dónde co
 python scripts/verificar_fuentes.py data/raw --descargar
 ```
 
-Baja los ocho archivos de sus proveedores y guarda solo los que tengan la huella esperada. Lee antes las [condiciones](#condiciones-de-uso). Sin `--descargar` comprueba los que ya tengas, en la carpeta que indiques. `data/raw/` está fuera de Git.
+Lee antes las [condiciones](#condiciones-de-uso). `data/raw/` está fuera de Git; sirve cualquier otra carpeta.
+
+Se comprueban diez elementos: los ocho archivos y los dos ZIP climáticos, porque `generar_figuras.py` lee dentro de ellos. De un ZIP se comprueba lo que contiene.
+
+| Orden | Para qué | Código de salida |
+|---|---|---|
+| `verificar_fuentes.py CARPETA` | **Informar** de lo que hay. Lo que falta no es un error | 0, o 1 si algo no es lo esperado |
+| `verificar_fuentes.py CARPETA --completo` | **Exigir** que esté todo antes de trabajar | 0 solo si está todo; 3 si falta algo; 1 si algo no es lo esperado |
+| `verificar_fuentes.py CARPETA --descargar` | Bajar lo que falte y exigir que quede todo | Los mismos que `--completo` |
 
 | Resultado | Significado |
 |---|---|
-| `PASS` | Es el mismo archivo |
-| `FAIL` | Es otra versión |
+| `PASS` | Es el mismo contenido |
+| `FAIL` | Hay un archivo con ese nombre, pero es otra versión o está dañado |
 | `NOT_RUN` | No está |
 
-Comprobado el 31/12/2026: los ocho se descargan y coinciden.
+La última línea dice `COMPLETO` o `INCOMPLETO`. La descarga comprueba cada archivo **antes** de guardarlo, no deja archivos a medias con su nombre definitivo y no sobrescribe los tuyos: si uno estorba, lo dice. Tras un corte, vuelve a lanzarla.
+
+Comprobado el 31/12/2026: los diez se descargan y coinciden.
 
 ## Qué son
 

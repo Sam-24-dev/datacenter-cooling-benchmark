@@ -14,7 +14,7 @@ Hasta dónde valen los resultados y qué no se puede concluir de ellos.
 |---|---|
 | **Torre fuera de dominio.** YorkCalc admite una relación de caudal de 0,75 a 1,25. A 300 y 400 kg/s se opera con una celda a 0,19 y 0,25 | Los 288 pasos de los seis pilotos quedan fuera. EnergyPlus recorta la entrada y sigue sin avisar. La energía se informa siempre con y sin el ventilador de torre. Restarlo no elimina el efecto indirecto sobre la enfriadora |
 | **Enfriadora sobredimensionada.** La de referencia es de 50 MW térmicos | Trabajó todos los intervalos en su descarga mínima (carga parcial 0,25). Lo medido no se extiende a otros regímenes |
-| **Dimensionamiento.** Se usa la carga publicada y los días de diseño de Singapur en los dos climas | La planta de Guayaquil no está dimensionada para Guayaquil. Es deliberado: así solo cambia el clima |
+| **Dimensionamiento.** Se usa la carga completa y los días de diseño de Singapur en los dos climas | La planta de Guayaquil no está dimensionada para Guayaquil. Es deliberado: así solo cambia el clima |
 | **300 kg/s** | Es una acción del simulador, no una recomendación para una instalación |
 | **Temperatura de suministro** | Tiene autoridad incompleta: en el ensayo de autoridad se movió 0,727 °C de los 1,497 °C pedidos |
 
