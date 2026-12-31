@@ -1,0 +1,5 @@
+canal,unidad,cambio_de_consigna_hora_12,respuesta_medida_hora_12,ventanas_confirmadas_desfase_0h,ventanas_confirmadas_desfase_1h,ventanas_evaluadas
+ventilador_crah,kg/s,299.365,299.365,4,4,4
+bomba_condensacion,kg/s,299.365,299.365,4,4,4
+suministro_crah,C,1.497,0.727,2,3,4
+agua_enfriada,C,1.497,1.497,4,4,4

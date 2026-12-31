@@ -1,0 +1,6 @@
+magnitud,unidad,antes,despues,razon
+Caudal maximo del terminal de aire,m3/s,486.993,1382,2.838
+Carga de diseno del serpentin,W,6.3393e+06,1.7976e+07,2.836
+Caudal maximo del lazo de agua fria,m3/s,0.269155,0.763227,2.836
+Caudal maximo del lazo de condensacion,m3/s,2.76535,3.25942,1.179
+Potencia de diseno de la bomba de condensacion,W,626153,738025,1.179
