@@ -10,9 +10,9 @@ Orden: `python scripts/verificar.py`, en copias limpias, en carpetas con espacio
 
 | Entorno | PASS | FAIL | ERROR | NOT_RUN |
 |---|---:|---:|---:|---:|
-| Windows 11, Python 3.11.9 | 305 | 0 | 0 | 4 |
-| Windows 11, Python 3.14.0 | 305 | 0 | 0 | 4 |
-| Ubuntu 24.04 en WSL, Python 3.12.3 | 320 | 0 | 0 | 2 |
+| Windows 11, Python 3.11.9 | 309 | 0 | 0 | 4 |
+| Windows 11, Python 3.14.0 | 309 | 0 | 0 | 4 |
+| Ubuntu 24.04 en WSL, Python 3.12.3 | 324 | 0 | 0 | 2 |
 
 - **No ejecutado en Windows:** registro de arranques y barrido (necesitan Linux), regresión privada y simulación.
 - **No ejecutado en Linux:** regresión privada y simulación.

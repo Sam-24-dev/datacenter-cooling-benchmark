@@ -12,13 +12,13 @@ En las tablas, `python` es el intérprete del entorno virtual: `& $py` en PowerS
 
 | Revisor | Parte |
 |---|---|
-| 1 | Instalación, dependencias, figuras y pruebas |
-| 2 | RBC, supervisor, evaluador y causalidad |
-| 3 | Metodología, resultados, tablas y coherencia con el artículo |
+| 1 | Instalación, reproducibilidad, dependencias, ejemplos, figuras y pruebas |
+| 2 | Código, RBC, supervisor, causalidad, evaluador y arquitectura |
+| 3 | Metodología, resultados, coherencia científica, limitaciones y correspondencia con el artículo |
 
 ## Revisor 1. Instalación y reproducción
 
-**Archivos:** `README.md`, `docs/EMPEZAR.md`, `docs/REPRODUCIBILIDAD.md`, `requirements.txt`, `scripts/`, `results/2026-11-29/`, `SHA256SUMS.txt`.
+**Archivos:** `README.md`, `docs/EMPEZAR.md`, `docs/REPRODUCIBILIDAD.md`, `requirements.txt`, `scripts/`, `examples/`, `results/2026-11-29/`, `SHA256SUMS.txt`.
 
 | Comando | Resultado esperado |
 |---|---|
@@ -26,6 +26,7 @@ En las tablas, `python` es el intérprete del entorno virtual: `& $py` en PowerS
 | El mismo, con `../revision-02.json` | Igual: ejecutarlo dos veces no ensucia el repositorio |
 | `python scripts/verify_snapshot.py` | `INTEGRIDAD_OK` |
 | `python scripts/redibujar_figuras.py --out resultados_regenerados` | Tres PNG |
+| `python examples/07_lazo_completo.py`, y los otros siete | Lo mismo que hay en `examples/esperado/` |
 | `python scripts/diagnostico.py` | Nivel 1 completo; lo demás, según el equipo |
 
 Preguntas:
@@ -36,11 +37,11 @@ Preguntas:
 
 **Es un error:** un paso que falta, un `FAIL` o `ERROR`, una curva distinta, o un comando que pide datos privados. **No lo es:** que los PNG tengan otros bytes.
 
-**Evidencia mínima:** sistema operativo, versión de Python, la línea `TOTAL` y una figura regenerada.
+**Evidencia mínima:** sistema operativo, versión de Python, la línea `TOTAL`, la salida de un ejemplo y una figura regenerada.
 
 ## Revisor 2. RBC, supervisor, evaluador y causalidad
 
-**Archivos:** `src/g7/rbc.py`, `estados.py`, `politicas.py`, `evaluar_d.py`, `muestras.py`, `umbrales.json`; `src/contrato/variables.md`; ejemplos 01 a 07; `tests/test_rbc.py`, `test_supervisor.py`, `test_adaptador_dataset.py`, `test_evaluador_dataset.py`.
+**Archivos:** `docs/ARQUITECTURA.md`, `src/README.md`; `src/g7/rbc.py`, `estados.py`, `politicas.py`, `evaluar_d.py`, `muestras.py`, `umbrales.json`; `src/contrato/variables.md`; ejemplos 01 a 07; `tests/test_rbc.py`, `test_supervisor.py`, `test_adaptador_dataset.py`, `test_evaluador_dataset.py`.
 
 Desde `tests`:
 
@@ -61,6 +62,7 @@ Preguntas:
 5. Tras una protección, ¿la vuelta a las consignas normales es gradual? El ejemplo 07 lo muestra.
 6. ¿Algún camino del evaluador acepta un episodio al que le falta evidencia?
 7. ¿La entrada de una muestra puede contener algo posterior a su hora de decisión?
+8. ¿El diagrama y la tabla de módulos de la [arquitectura](ARQUITECTURA.md) describen el código que hay?
 
 Prueba sugerida: en una copia, cambiar un umbral del RBC y comprobar que falla alguna prueba. No subir ese cambio.
 

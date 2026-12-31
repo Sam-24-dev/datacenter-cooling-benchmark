@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 import zipfile
 from pathlib import Path
 from unittest import mock
@@ -314,6 +315,98 @@ class Paquetes(unittest.TestCase):
         with mock.patch.object(vf, 'TABLA', A / 'data/fuentes_esperadas.csv'):
             exigidos = {h for dentro in vf.paquetes().values() for n, h in dentro.items() if n.endswith('.epw')}
         self.assertEqual(exigidos, set(generar_figuras.EPW_SHA.values()))
+
+
+class MismoContratoQueLasFiguras(unittest.TestCase):
+    """Lo que verificar_fuentes.py da por bueno lo tiene que aceptar generar_figuras.epw, y al reves. Clima sintetico, sin red."""
+    lanzar, estados = Paquetes.lanzar, Paquetes.estados
+    # 8 lineas de cabecera y 8.760 horas distintas: lo minimo que lee generar_figuras.epw
+    CLIMA = ('LOCATION,Lugar Sintetico\n' + '\n' * 7 + ''.join(
+        f'2001,{h // 730 + 1},{h % 730 // 24 + 1},{h % 730 % 24 + 1},0,x,25.0,0,80\n' for h in range(8760))).encode()
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(prefix='g7 contrato ')
+        self.addCleanup(t.cleanup)
+        self.t = Path(t.name)
+        self.origen, self.raw = self.t / 'p.zip', self.t / 'raw'
+        (self.raw / 'local').mkdir(parents=True)
+        self.guia, self.otro = self.raw / 'local/p.zip', self.raw / 'otra carpeta/p.zip'     # la ruta de la guia y una copia del usuario
+        self.otro.parent.mkdir()
+        tabla = self.t / 'tabla.csv'
+        with tabla.open('w', newline='') as f:
+            csv.writer(f).writerows([('archivo', 'sha256', 'uso', 'url'), (pe.EARTH, sha(b'traza'), 'x', 'https://no.invalid/t.csv'),
+                                     ('c.epw', sha(b'otra edicion'), 'x', 'https://no.invalid/c.epw'),
+                                     ('c.epw', sha(self.CLIMA), 'x', self.origen.as_uri())])
+        (self.raw / pe.EARTH).write_bytes(b'traza')
+        (self.raw / 'c.epw').write_bytes(b'otra edicion')       # dos ediciones legitimas con el mismo nombre
+        (self.raw / 'local/c.epw').write_bytes(self.CLIMA)
+        import generar_figuras
+        self.figuras = generar_figuras
+        for parche in (mock.patch.object(vf, 'TABLA', tabla), mock.patch.dict(generar_figuras.EPW_SHA, Singapur=sha(self.CLIMA))):
+            parche.start()
+            self.addCleanup(parche.stop)
+
+    def zip(self, lugar, *contenido, metodo=zipfile.ZIP_STORED):
+        with warnings.catch_warnings(), zipfile.ZipFile(lugar, 'w', metodo) as z:
+            warnings.simplefilter('ignore')         # repetir un nombre es justo lo que se prueba
+            for n, data in contenido or [('c.epw', self.CLIMA)]:
+                z.writestr(n, data)
+
+    def figuras_acepta(self, lugar):
+        try:
+            return bool(self.figuras.epw(lugar, 'Singapur'))
+        except AssertionError:
+            return False
+
+    def intactos(self):
+        return {p: p.read_bytes() for p in self.raw.rglob('*') if p.is_file()}
+
+    def test_un_epw_y_solo_uno(self):
+        bueno = ('c.epw', self.CLIMA)
+        for contenido, vale in (([bueno], True), ([bueno, ('leeme.txt', b'')], True), ([bueno, bueno], False),
+                                ([bueno, ('C.EPW', self.CLIMA)], False), ([bueno, ('sub/c.epw', self.CLIMA)], False),
+                                ([('c.epw', b'otro'), bueno], False)):
+            self.zip(self.guia, *contenido)
+            self.assertEqual((self.lanzar('--completo')[0] == 0, self.figuras_acepta(self.guia)), (vale, vale), [n for n, _ in contenido])
+        self.guia.unlink()
+        self.zip(self.origen, bueno, bueno)         # tampoco se guarda si llega asi del proveedor
+        self.assertIn('No se guarda', self.lanzar('--descargar')[1])
+        self.assertFalse(self.guia.exists())
+
+    def test_un_zip_bueno_no_tapa_otro_malo_del_mismo_nombre(self):
+        for bueno, malo in ((self.guia, self.otro), (self.otro, self.guia)):
+            self.zip(bueno)
+            self.zip(malo, ('c.epw', b'alterado'))
+            self.assertEqual((self.figuras_acepta(bueno), self.figuras_acepta(malo)), (True, False))
+            antes = self.intactos()
+            for opcion in ((), ('--completo',), ('--descargar',)):       # sin origen: no hace falta bajar nada
+                codigo, texto = self.lanzar(*opcion)
+                self.assertEqual(codigo, 1, (malo, opcion))
+                self.assertIn(str(malo), texto)
+                self.assertNotIn(str(bueno), texto)
+                self.assertNotIn('AVISO', texto)
+            self.assertEqual(self.intactos(), antes)
+            malo.unlink()
+            self.assertEqual(self.lanzar('--completo')[0], 0)
+
+    def test_dos_copias_validas_valen(self):
+        self.zip(self.guia)
+        self.otro.write_bytes(self.guia.read_bytes())
+        self.assertEqual(self.lanzar('--completo')[0], 0)
+        self.zip(self.otro, metodo=zipfile.ZIP_DEFLATED)        # mismo contenido, otra compresion
+        self.assertNotEqual(self.otro.read_bytes(), self.guia.read_bytes())
+        self.assertEqual((self.lanzar('--completo')[0], self.figuras_acepta(self.guia), self.figuras_acepta(self.otro)), (0, True, True))
+
+    def test_la_traza_buena_tampoco_tapa_otra_mala(self):
+        """Es la tercera entrada de generar_figuras.py. Dos copias iguales valen."""
+        self.zip(self.guia)
+        copia = self.otro.parent / pe.EARTH
+        copia.write_bytes(b'traza')
+        self.assertEqual((self.lanzar('--completo')[0], self.estados()), (0, ['PASS'] * 4))
+        copia.write_bytes(b'alterada')
+        codigo, texto = self.lanzar('--completo')
+        self.assertEqual((codigo, self.estados()), (1, ['FAIL', 'PASS', 'PASS', 'PASS']))
+        self.assertIn(str(copia), texto)
 
 
 class Diagnostico(unittest.TestCase):

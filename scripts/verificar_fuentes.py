@@ -47,40 +47,47 @@ def paquetes():
 
 
 def abrir(data, dentro):
-    """{archivo: bytes} del ZIP si trae todo lo esperado y ningun otro EPW: generar_figuras.py exige uno solo. Si no, None."""
+    """{archivo: bytes} del ZIP si trae todo lo esperado y ningun otro EPW, ni repetido: generar_figuras.py exige uno solo. Si no, None."""
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             contenido = {n: z.read(n) for n in dentro}
             epw = [n for n in z.namelist() if n.lower().endswith('.epw')]
     except (zipfile.BadZipFile, KeyError, EOFError, RuntimeError, NotImplementedError, zlib.error):
         return None
-    return contenido if set(epw) <= set(dentro) and {n: huella(d) for n, d in contenido.items()} == dentro else None
+    un_epw = sorted(epw) == [n for n in sorted(dentro) if n.endswith('.epw')]
+    return contenido if un_epw and {n: huella(d) for n, d in contenido.items()} == dentro else None
+
+
+def revisar(carpeta):
+    """[(archivo, uso, hay alguna copia buena, [copias que no valen])]: los originales sueltos y despues los ZIP.
+    Un mismo nombre puede tener dos ediciones validas."""
+    filas, validas = esperadas(), {}
+    for e in filas:
+        validas.setdefault(e['archivo'], set()).add(e['sha256'])
+
+    def copias(nombre):
+        return [(p, p.read_bytes()) for p in sorted(Path(carpeta).rglob(nombre)) if p.is_file()]
+    out = []
+    for e in filas:
+        halladas = {p: huella(data) for p, data in copias(e['archivo'])}
+        out.append((e['archivo'], e['uso'], e['sha256'] in halladas.values(),
+                    [p for p, h in halladas.items() if h not in validas[e['archivo']]]))
+    for url, dentro in paquetes().items():
+        valen = {p: abrir(data, dentro) is not None for p, data in copias(nombre_de(url))}
+        out.append((nombre_de(url), 'el ZIP del que lee generar_figuras.py', any(valen.values()), [p for p, vale in valen.items() if not vale]))
+    return out
 
 
 def comprobar(carpeta):
-    """[(estado, archivo, uso)] con estado PASS, FAIL o NOT_RUN: los originales sueltos y despues los ZIP.
-    Un mismo nombre puede tener dos ediciones validas."""
-    filas, zips = esperadas(), paquetes()
-    validas, huellas, abiertos = {}, {}, {}
-    for e in filas:
-        validas.setdefault(e['archivo'], set()).add(e['sha256'])
-    dentro_de = {nombre_de(url): dentro for url, dentro in zips.items()}
-    for p in sorted(Path(carpeta).rglob('*')):
-        if p.is_file() and p.name in validas:
-            huellas.setdefault(p.name, set()).add(huella(p.read_bytes()))
-        elif p.is_file() and p.name in dentro_de:
-            abiertos.setdefault(p.name, []).append(abrir(p.read_bytes(), dentro_de[p.name]) is not None)
-
-    def estado(e):
-        halladas = huellas.get(e['archivo'], set())
-        if e['sha256'] in halladas:
-            return 'PASS'
-        return 'FAIL' if halladas - validas[e['archivo']] else 'NOT_RUN'
-
-    def estado_zip(nombre):
-        return 'NOT_RUN' if nombre not in abiertos else 'PASS' if any(abiertos[nombre]) else 'FAIL'
-    return [(estado(e), e['archivo'], e['uso']) for e in filas] + [
-        (estado_zip(n), n, 'el ZIP del que lee generar_figuras.py') for n in dentro_de]
+    """[(estado, archivo, uso)] con estado PASS, FAIL o NOT_RUN. generar_figuras.py recibe la ruta de los ZIP y de la traza: ahi una
+    copia mala es FAIL aunque haya otra buena, porque se podria usar. Los demas programas eligen por huella y les basta una buena."""
+    out = []
+    for archivo, uso, buena, malas in revisar(carpeta):
+        por_ruta = archivo.endswith('.zip') or archivo == 'Earth_hourly.csv'
+        falla = malas and (por_ruta or not buena)
+        out.append(('FAIL' if falla else 'PASS' if buena else 'NOT_RUN', archivo,
+                    uso + ('; no vale: ' + ', '.join(map(str, malas)) if falla else '')))
+    return out
 
 
 def guardar(destino, data):
@@ -97,9 +104,9 @@ def guardar(destino, data):
 def descargar(carpeta):
     """Baja lo que falte a <carpeta>/<servidor>/. Solo guarda lo que ya se comprobo; un fallo no impide seguir con los demas."""
     filas, zips = esperadas(), paquetes()
-    estados = [estado for estado, *_ in comprobar(carpeta)]
-    sueltos = {(e['url'], e['archivo']): e for e, estado in zip(filas, estados) if estado != 'PASS'}
-    faltan_zip = {url for url, estado in zip(zips, estados[len(filas):]) if estado != 'PASS'}
+    hay = [buena for _, _, buena, _ in revisar(carpeta)]
+    sueltos = {(e['url'], e['archivo']): e for e, buena in zip(filas, hay) if not buena}
+    faltan_zip = {url for url, buena in zip(zips, hay[len(filas):]) if not buena}
     for url in dict.fromkeys([u for u, _ in sueltos] + sorted(faltan_zip)):
         lugar = Path(carpeta) / (urllib.parse.urlsplit(url).netloc or 'local')
         try:

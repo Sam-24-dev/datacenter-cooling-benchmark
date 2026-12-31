@@ -10,7 +10,9 @@ python scripts/verificar_fuentes.py data/raw --descargar
 
 Lee antes las [condiciones](#condiciones-de-uso). `data/raw/` está fuera de Git; sirve cualquier otra carpeta.
 
-Se comprueban diez elementos: los ocho archivos y los dos ZIP climáticos, porque `generar_figuras.py` lee dentro de ellos. De un ZIP se comprueba lo que contiene.
+Se comprueban diez elementos: los ocho archivos y los dos ZIP climáticos, porque `generar_figuras.py` lee dentro de ellos. De un ZIP se comprueba lo que contiene: los archivos esperados y un solo EPW.
+
+Si hay varias copias de un ZIP o de `Earth_hourly.csv`, deben valer **todas**, porque a `generar_figuras.py` se le indica la ruta y podría recibir cualquiera. Dos copias iguales no molestan. Mueve fuera de la carpeta la que no valga. En los demás archivos basta una copia buena: los programas la eligen por su huella.
 
 | Orden | Para qué | Código de salida |
 |---|---|---|
@@ -21,7 +23,7 @@ Se comprueban diez elementos: los ocho archivos y los dos ZIP climáticos, porqu
 | Resultado | Significado |
 |---|---|
 | `PASS` | Es el mismo contenido |
-| `FAIL` | Hay un archivo con ese nombre, pero es otra versión o está dañado |
+| `FAIL` | Hay un archivo con ese nombre, pero es otra versión o está dañado. La línea dice cuál |
 | `NOT_RUN` | No está |
 
 La última línea dice `COMPLETO` o `INCOMPLETO`. La descarga comprueba cada archivo **antes** de guardarlo, no deja archivos a medias con su nombre definitivo y no sobrescribe los tuyos: si uno estorba, lo dice. Tras un corte, vuelve a lanzarla.
