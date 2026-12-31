@@ -1,0 +1,10 @@
+DATOS SINTETICOS: ilustran la logica del codigo, no miden ninguna planta.
+Senales retiradas antes de decidir: ['clima', 'hora_del_dia', 'rh_zone', 'utilizacion', 'zona_max']
+Senales que ve el controlador:      ['cond_in', 'cond_out', 'cpu_W', 'dew', 'inlet', 'outdoor', 'rh_inlet', 'secondary_W', 'set_air', 'supply', 'wetbulb', 'zone']
+
+Dominio de las curvas de la enfriadora, por subpaso [agua a la salida, entrada al condensador, carga parcial]:
+  normal                             -> se acepta
+  condensador a 16 C en un subpaso   -> ['dominio:CAPFT.y', 'dominio:EIRFT.y']
+  lectura no finita                  -> ['dominio_desconocido']
+  sin subpasos                       -> ['dominio_desconocido']
+  enfriadora parada                  -> se acepta

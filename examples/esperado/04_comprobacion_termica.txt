@@ -1,0 +1,10 @@
+DATOS SINTETICOS: ilustran la logica del codigo, no miden ninguna planta.
+Limites: entrada 18-27 C, humedad <= 50 %, rocio -9 a 15 C, zona < 29 C, exceso de suministro <= 0.3 C
+
+todo dentro                      -> sin infraccion
+entrada justo a 27 C             -> sin infraccion
+entrada a 27,01 C                -> ['it']
+zona a 29 C en un solo paso      -> ['zona']
+humedad del 50,1 %               -> ['hr']
+rocio de 15,5 C                  -> ['rocio']
+suministro 0,4 C por encima      -> ['suministro']

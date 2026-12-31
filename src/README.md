@@ -1,11 +1,31 @@
-# Implementación científica futura
+# Código científico
 
-No existe todavía una implementación verificada de los controladores propios. Esta carpeta documenta la separación prevista, no contiene modelos ficticios.
+Código propio del Grupo 7, tomado del laboratorio en su estado del 30/12/2026. Solo usa la biblioteca estándar; NumPy hace falta únicamente para volver a generar el plan.
 
-- `plant/`: adaptador EnergyPlus/Sinergym e inventario de actuadores y medidores, tras validar la planta.
-- `controllers/rbc/`: reglas, realimentación y pruebas.
-- `controllers/transformer_gru/`: arquitectura, preparación de datos, entrenamiento, validación, prueba e inferencia.
-- `controllers/policy/`: selección de consignas y respaldo.
-- `metrics/`: indicadores energéticos, térmicos y tiempo de decisión.
+| Ruta | Contenido |
+|---|---|
+| `g7/` | Controladores, adaptador, evaluador, plan y muestras. Descripción por módulo en la [arquitectura](../docs/ARQUITECTURA.md) |
+| `plan/` | Plan congelado del dataset, su huella y la cobertura prevista |
+| `contrato/` | Variables que ve el controlador, su unidad y su disponibilidad, y parámetros de la torre |
+| `mapa_particion.csv`, `mapa_particion.json` | Hora de origen y partición de cada hora del año |
+| `procedencia.json` | Huella original y publicada de cada archivo portado y sus adaptaciones |
 
-Crear código y tests cuando se disponga de las interfaces reales. Mantener separados los módulos propios y las dependencias de terceros, y documentar sus licencias.
+## Usar el RBC
+
+```python
+import json, sys
+sys.path.insert(0, 'src/g7')
+import rbc
+
+umbrales = json.load(open('src/g7/umbrales.json', encoding='utf-8'))
+control = rbc.RBC(umbrales, 'R1')      # R1 a R6
+```
+
+[examples/01_decision_rbc.py](../examples/01_decision_rbc.py) es el ejemplo completo. `tests/test_rbc.py` comprueba cada regla.
+
+## Lo que no hace
+
+- No simula. `control_c.py` y `payload_c.py` son la interfaz con EnergyPlus y solo funcionan dentro de un contenedor preparado como el de [infra](../infra/README.md).
+- No incluye ningún modelo entrenado ni código del híbrido, que está pendiente.
+- `registro.py` solo funciona en Linux.
+- Leer un episodio con `evaluar_d.py` exige las salidas originales: [regresión con los pilotos](../docs/REPRODUCIBILIDAD.md#regresión-con-los-pilotos).

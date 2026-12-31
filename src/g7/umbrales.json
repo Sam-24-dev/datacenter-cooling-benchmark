@@ -1,0 +1,46 @@
+{
+  "nota": "Umbrales iniciales, no validados. Orden de canales: fan, cond, air, water.",
+  "envolvente": {"fan": [900, 1500], "cond": [300, 2400], "air": [11, 15.5], "water": [5.6, 10]},
+  "rampa": {"fan": 100, "cond": 100, "air": 0.5, "water": 0.5},
+  "inicial": {"fan": 900, "cond": 400, "air": 11, "water": 5.6},
+  "lazo_abierto": {"C1": {"fan": 900, "cond": 400, "air": 15.5, "water": 8},
+                   "C2": {"fan": 900, "cond": 400, "air": 15.5, "water": 10},
+                   "T1": {"fan": 900, "cond": 400, "air": 15.5, "water": 8},
+                   "T2": {"fan": 900, "cond": 400, "air": 15.5, "water": 8, "desde_hora": 25, "etapa2": {"cond": 300}},
+                   "T3": {"fan": 900, "cond": 400, "air": 15.5, "water": 8, "desde_hora": 25, "etapa2": {"cond": 300}}},
+  "transferencia": {"T1": "GYE", "T2": "SGP", "T3": "GYE"},
+  "climas": {
+    "SGP": {"archivo": "SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023",
+            "origen": "vendor/xiao/sinergym/data/weather",
+            "epw": "9e756a97c12cd94c0488207e0092651ea5f9c56b924e58404f2bd41315a8bb9f",
+            "stat": "fa5332996d7aa12431946d5b066afb165a5030477ff138f09dd5c624c71ffa9d",
+            "wmo": 486980, "lat": 1.37, "lon": 103.98, "tz": 8, "elev": 6.7, "tamanos_rel": 1e-6},
+    "GYE": {"archivo": "ECU_GY_Guayaquil-Olmedo.Intl.AP.842030_TMYx.2009-2023",
+            "origen": "expediente",
+            "epw": "2a6063b3138506573c5271f277e968447349c1dbefc8f9bc90a5ac03e07f692a",
+            "stat": "05a6bc28d5c85c7b4012e5381ab3eb78a8e98ede0ad6b5f38484224c6e66d6c9",
+            "wmo": 842030, "lat": -2.16, "lon": -79.88, "tz": -5, "elev": 5.8, "tamanos_rel": 0.01}
+  },
+  "emergencia": {"fan": 2000, "cond": 5000, "air": 10, "water": 5.6},
+  "recuperacion": {"fan_max": 1500, "air_min": 11, "water": 5.6, "tol_flujo": 1e-4, "tol_temp": 1e-7},
+  "rbc": {
+    "seg_zona": 28.5, "seg_it": 26.5, "seg_zona_mas_subida": 29,
+    "seg_fan": 100, "seg_air": -0.5, "seg_water": -0.5,
+    "hum_hr": 49, "hum_zona": 27, "hum_it": 26, "hum_air": 0.25,
+    "fan_zona_alta": 27, "fan_subir": 100, "fan_zona_baja": 24, "fan_bajar": -50,
+    "air_zona": 27, "air_it": 25.5, "air_subir": 0.25,
+    "water_exceso": 0.3, "water_bajar": -0.5, "water_cerca": 0.2, "water_bomba_fraccion": 0.6, "water_subir": 0.25,
+    "secundaria_diseno_W": 118972.69276657389,
+    "cond_salto": 8, "cond_banda": 0.5, "cond_paso": 50
+  },
+  "variantes": {
+    "R1": {},
+    "R2": {"cond_salto": 10},
+    "R3": {"cond_objetivo": 300},
+    "R4": {"air_subir": 0.5, "water_subir": 0.5},
+    "R5": {"air_subir": 0.5, "water_subir": 0.5, "cond_salto": 10},
+    "R6": {"air_subir": 0.5, "water_subir": 0.5, "cond_objetivo": 300}
+  },
+  "admisibilidad": {"zona_max": 29, "it": [18, 27], "hr_max": 50, "rocio": [-9, 15], "suministro_exceso": 0.3},
+  "episodios": {"C1": 66, "C2": 129, "T1": 66, "T2": 66, "T3": 66, "dias": 3, "horas_previas": 24}
+}

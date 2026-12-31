@@ -1,0 +1,10 @@
+DATOS SINTETICOS: ilustran la logica del codigo, no miden ninguna planta.
+Consigna de partida:   1000    600  13.00   7.00  (aire, condensacion, suministro, agua)
+
+zona a 28,6 C: seguridad                     ->   1100    600  12.50   6.50  cambio [100, 0, -0.5, -0.5]  SEGURIDAD
+zona estable a 27,5 C: mas aire              ->   1100    600  13.00   7.25  cambio [100, 0, 0.0, 0.25]
+zona de 25 a 27,5 C en una hora: seguridad   ->   1100    600  12.50   6.50  cambio [100, 0, -0.5, -0.5]  SEGURIDAD
+dos horas frias: menos aire y se relaja      ->    950    600  13.25   7.25  cambio [-50, 0, 0.25, 0.25]
+humedad de entrada al 49 %                   ->   1000    600  13.25   7.00  cambio [0, 0, 0.25, 0.0]
+suministro 0,5 C por encima de su consigna   ->   1000    600  13.25   6.50  cambio [0, 0, 0.25, -0.5]
+salto del condensador de 9 C                 ->   1000    650  13.25   7.25  cambio [0, 50, 0.25, 0.25]

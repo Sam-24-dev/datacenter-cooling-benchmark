@@ -1,0 +1,10 @@
+DATOS SINTETICOS: ilustran la logica del codigo, no miden ninguna planta.
+Episodio de 72 h. La hora 40 tuvo una proteccion y la 60 una incidencia de convergencia.
+
+Destino de las 48 decisiones: {'muestra': 34, 'respuesta_excluida': 2, 'ventana_perdida': 12}
+
+Muestra decidida al cierre de la hora 45:
+  horas del historial (None = enmascarada): [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, None, 41, 42, 43, 44, 45]
+  consigna candidata para la hora 46: [910, 400, 15.5, 8]
+  respuesta que se quiere predecir, hora 46 : [46.0, 46.0, 46.0, 46.0]
+  dato mas reciente de la entrada: 45 (nunca la hora 46)

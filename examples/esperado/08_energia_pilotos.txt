@@ -1,0 +1,23 @@
+DATOS REALES AGREGADOS de seis pilotos de EnergyPlus, horas 25-72. No comparan controladores.
+
+Singapur: E400 = 516.545 GJ, E300 = 511.574 GJ
+  enfriadora             -0.002 GJ
+  ventilador_crah        +0.000 GJ
+  bomba_primaria         +0.000 GJ
+  bomba_secundaria       +0.000 GJ
+  bomba_condensacion     -3.926 GJ
+  ventilador_torre       -1.042 GJ
+  cambio con seis componentes:   100 x (E300/E400 - 1) = -0.962 %
+  cambio sin ventilador de torre:                        -0.765 %
+
+Guayaquil: E400 = 517.450 GJ, E300 = 512.539 GJ
+  enfriadora             +0.008 GJ
+  ventilador_crah        +0.000 GJ
+  bomba_primaria         +0.000 GJ
+  bomba_secundaria       +0.000 GJ
+  bomba_condensacion     -3.926 GJ
+  ventilador_torre       -0.993 GJ
+  cambio con seis componentes:   100 x (E300/E400 - 1) = -0.949 %
+  cambio sin ventilador de torre:                        -0.762 %
+
+Es el efecto de una consigna fija. No es ahorro del RBC ni del controlador hibrido.

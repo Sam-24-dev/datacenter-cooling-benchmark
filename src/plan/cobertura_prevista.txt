@@ -1,0 +1,12 @@
+
+== minima: 2856 h por clima, por nivel {0: 647, 1: 1148, 2: 1061}, soporte 167 de 216 combinaciones vistas
+celdas que no llegan: []
+minimo de las que llegan: 59
+sentidos que no llegan: []
+300 kg/s: [(0, 15), (1, 38), (2, 98)]
+
+== quietos: 4008 h por clima, por nivel {0: 873, 1: 1617, 2: 1518}, soporte 172 de 216 combinaciones vistas
+celdas que no llegan: []
+minimo de las que llegan: 125
+sentidos que no llegan: []
+300 kg/s: [(0, 15), (1, 45), (2, 163)]
