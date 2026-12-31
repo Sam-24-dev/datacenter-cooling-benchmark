@@ -1,38 +1,85 @@
-# Datos de entrada y adquisición
+# Datos externos
 
-Los datos brutos permanecen fuera del repositorio. Crear `data/raw/` localmente y guardar las fuentes con sus nombres originales. Consultar condiciones de uso y permisos de descarga y redistribución de cada proveedor.
+Ningún dato original está en el repositorio. Aquí se dice qué son, dónde conseguirlos, cómo comprobarlos y qué condiciones tienen.
 
-| Fuente | Identificador | Formato |
+## Conseguirlos
+
+```bash
+python scripts/verificar_fuentes.py data/raw --descargar
+```
+
+Lee antes las [condiciones](#condiciones-de-uso). `data/raw/` está fuera de Git; sirve cualquier otra carpeta.
+
+Se comprueban diez elementos: los ocho archivos y los dos ZIP climáticos, porque `generar_figuras.py` lee dentro de ellos. De un ZIP se comprueba lo que contiene: los archivos esperados y un solo EPW.
+
+Si hay varias copias de un ZIP o de `Earth_hourly.csv`, deben valer **todas**, porque a `generar_figuras.py` se le indica la ruta y podría recibir cualquiera. Dos copias iguales no molestan. Mueve fuera de la carpeta la que no valga. En los demás archivos basta una copia buena: los programas la eligen por su huella.
+
+| Orden | Para qué | Código de salida |
 |---|---|---|
-| Earth | `Data/AI Trace Data/Earth_hourly.csv`, commit `9ae176ba43835fe033defd7a43fe79c3aa79c9f2` | CSV de 8.760 valores horarios normalizados |
-| Singapur | Changi 486980, TMYx 2009–2023 | ZIP con un EPW |
-| Guayaquil | Olmedo 842030, TMYx 2009–2023 | ZIP con un EPW |
+| `verificar_fuentes.py CARPETA` | **Informar** de lo que hay. Lo que falta no es un error | 0, o 1 si algo no es lo esperado |
+| `verificar_fuentes.py CARPETA --completo` | **Exigir** que esté todo antes de trabajar | 0 solo si está todo; 3 si falta algo; 1 si algo no es lo esperado |
+| `verificar_fuentes.py CARPETA --descargar` | Bajar lo que falte y exigir que quede todo | Los mismos que `--completo` |
 
-- Earth: [archivo original fijado al commit](https://github.com/PEESEgroup/AI-Data-Center-Analysis/blob/9ae176ba43835fe033defd7a43fe79c3aa79c9f2/Data/AI%20Trace%20Data/Earth_hourly.csv). Descargar el archivo original sin transformar ni guardar una página HTML.
-- EPW: descargar del proveedor [Singapur–Changi](https://climate.onebuilding.org/WMO_Region_5_Southwest_Pacific/SGP_Singapore/SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.zip) y [Guayaquil–Olmedo](https://climate.onebuilding.org/WMO_Region_3_South_America/ECU_Ecuador/GY_Guayas/ECU_GY_Guayaquil-Olmedo.Intl.AP.842030_TMYx.2009-2023.zip). Usar las estaciones y la edición 2009–2023, sin sustituirlas por otro periodo. Atribución: Lawrie, Linda K. y Drury B. Crawley (2026), [*Development of Global Typical Meteorological Years (TMYx)*](https://climate.onebuilding.org/).
-- Código y planta: obtener, por separado y para uso autorizado, [la revisión fijada de Xiao–You](https://github.com/PEESEgroup/AI-Data-Center-Analysis/tree/9ae176ba43835fe033defd7a43fe79c3aa79c9f2). Para identificar el archivo de planta base y el código de referencia, consultar los blobs Git de abajo. No ejecutar esos controladores de aprendizaje por refuerzo en este benchmark.
-- Los hashes de los archivos originales se conservan en `sources.json`. Los hashes EPW corresponden al miembro `.epw` dentro de cada ZIP, no al ZIP completo. La edición descargada de Singapur difiere en bytes de la versión del repositorio; la auditoría previa documentó una diferencia de cabecera sin diferencias meteorológicas. La equivalencia de los datos no debe asumirse para otras versiones.
+| Resultado | Significado |
+|---|---|
+| `PASS` | Es el mismo contenido |
+| `FAIL` | Hay un archivo con ese nombre, pero es otra versión o está dañado. La línea dice cuál |
+| `NOT_RUN` | No está |
 
-## Identidad de la planta y del código de referencia
+La última línea dice `COMPLETO` o `INCOMPLETO`. La descarga comprueba cada archivo **antes** de guardarlo, no deja archivos a medias con su nombre definitivo y no sobrescribe los tuyos: si uno estorba, lo dice. Tras un corte, vuelve a lanzarla.
 
-Guarde estos originales fuera del árbol versionado, por ejemplo en un checkout separado. Si utiliza Git para adquirirlos, verifique que el checkout esté en `9ae176ba43835fe033defd7a43fe79c3aa79c9f2` y compare cada identificador con `git rev-parse "HEAD:<ruta>"` en ese checkout. Los identificadores son SHA-1 de objetos Git de tipo blob, no SHA-256 de los archivos.
+Comprobado el 31/12/2026: los diez se descargan y coinciden.
 
-| Ruta original | Blob Git |
+## Qué son
+
+| Archivo | Para qué | Origen |
+|---|---|---|
+| `Earth_hourly.csv` | Carga: 8.760 valores horarios de utilización | [Repositorio de Xiao–You](https://github.com/PEESEgroup/AI-Data-Center-Analysis/blob/9ae176ba43835fe033defd7a43fe79c3aa79c9f2/Data/AI%20Trace%20Data/Earth_hourly.csv) |
+| `Baseline_DC.epJSON` | Planta de referencia, sin modificar | Mismo repositorio y commit |
+| Singapur–Changi 486980: `.epw`, `.stat`, `.ddy` | Clima, estadísticas y días de diseño de los pilotos | Mismo repositorio y commit |
+| Singapur–Changi 486980: `.epw` del proveedor | Caracterización del 29/11/2026 | [Climate.OneBuilding](https://climate.onebuilding.org/WMO_Region_5_Southwest_Pacific/SGP_Singapore/index.html) |
+| Guayaquil–Olmedo 842030: `.epw`, `.stat` | Clima y estadísticas | [Climate.OneBuilding](https://climate.onebuilding.org/WMO_Region_3_South_America/ECU_Ecuador/index.html) |
+
+- Todos los climas son TMYx 2009–2023. No los sustituyas por otro periodo.
+- El commit de Xiao–You es `9ae176ba43835fe033defd7a43fe79c3aa79c9f2`.
+- Las huellas y los enlaces exactos están en [fuentes_esperadas.csv](fuentes_esperadas.csv). [sources.json](sources.json) conserva el registro del 29/11/2026.
+
+**Dos ediciones del clima de Singapur.** El EPW que distribuye Xiao–You y el del proveedor se llaman igual y tienen huellas distintas. Cambia la cabecera; los datos meteorológicos son los mismos. Los pilotos usan el primero (`9e756a97…`) y la caracterización, el segundo (`7db0f298…`). Por eso la descarga los guarda en subcarpetas por servidor.
+
+## Condiciones de uso
+
+Revisadas el 31/12/2026. No sustituyen un consejo legal.
+
+| Fuente | Lo que se encontró | Consecuencia |
+|---|---|---|
+| Planta, traza y archivos climáticos de Xiao–You | El repositorio no tiene licencia. Su README pide citar el trabajo | No se redistribuyen. Cada usuario los obtiene del original |
+| Climate.OneBuilding | Descarga pública y forma de citar. No se encontró una licencia explícita de redistribución | No se redistribuyen. Se citan |
+| EnergyPlus | Licencia propia, de tipo BSD con una condición sobre el nombre | No se incluye. [Aviso](../THIRD_PARTY_NOTICES.md) |
+
+Cita climática que pide el proveedor: Lawrie, Linda K. y Drury B. Crawley (2026), [*Development of Global Typical Meteorological Years (TMYx)*](https://climate.onebuilding.org/).
+
+El repositorio sí contiene agregados propios —73 bloques de 120 h y medias mensuales—, que no permiten recuperar los datos horarios.
+
+## Rehacer la caracterización
+
+Con lo que deja la descarga en `data/raw/`, en una sola línea:
+
+```bash
+python scripts/generar_figuras.py --earth data/raw/raw.githubusercontent.com/Earth_hourly.csv --singapur data/raw/climate.onebuilding.org/SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.zip --guayaquil data/raw/climate.onebuilding.org/ECU_GY_Guayaquil-Olmedo.Intl.AP.842030_TMYx.2009-2023.zip --out resultados_desde_fuentes
+```
+
+- Debe reproducir las tablas y figuras de [results/2026-11-29](../results/2026-11-29/README.md). Se comprobó el 31/12/2026: mismos valores.
+- No uses `python -O`: el script comprueba con `assert`.
+- Los valores de Earth no se normalizan de nuevo ni se quitan los bloques repetidos.
+
+## Identificadores Git del original
+
+Para quien clone el repositorio de Xiao–You, estos son los objetos en ese commit (`git rev-parse "HEAD:<ruta>"`):
+
+| Ruta | Blob Git |
 | --- | --- |
 | `Data/buildings/Baseline_DC.epJSON` | `058aa4b28ae4af54162e04eaa1f2166df8930f5d` |
 | `Code/DRL_evaluate.py` | `861779e63009d0b718d491128f3fa6600ff612f0` |
 | `Code/DRL_training.py` | `aa86a857ef945761b560aaabfc4fc3c6d411fd08` |
 
-No se verificó autorización de redistribución de los originales. El modelo de referencia no es una implementación de los controladores del Grupo 7. Véase [revisión de derechos](../docs/PUBLICACION.md).
-
-## Recalcular desde los archivos originales
-
-Una vez disponibles los archivos, desde la raíz y con el entorno Python activado:
-
-```bash
-python scripts/generar_figuras.py --earth data/raw/Earth_hourly.csv --singapur data/raw/SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.zip --guayaquil data/raw/ECU_GY_Guayaquil-Olmedo.Intl.AP.842030_TMYx.2009-2023.zip --out resultados_desde_fuentes
-```
-
-No ejecutar Python con `-O`: el script histórico utiliza `assert` para sus comprobaciones. El script detiene el procesamiento si las fuentes no coinciden con las huellas auditadas. Se ha verificado el procesamiento EPW y la generación desde tablas agregadas; la regeneración completa desde el archivo Earth original aún debe verificarse en la máquina del equipo. No se debe afirmar que esta ruta está validada de extremo a extremo hasta hacerlo.
-
-No se vuelven a normalizar los valores Earth ni se eliminan bloques repetidos de la traza. El promedio de 120 horas y los promedios mensuales son exclusivamente descriptivos. Las simulaciones futuras usarán los registros horarios.
+El código de aprendizaje por refuerzo de ese repositorio no se usa aquí.

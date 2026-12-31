@@ -1,0 +1,21 @@
+{
+ "lecturas": {
+  "atol": {
+   "zone": 0.001,
+   "rh_zone": 0.001,
+   "outdoor": 0.001,
+   "wetbulb": 0.001,
+   "util": 1e-06,
+   "facility": 1,
+   "cpu": 1,
+   "water": 1e-06
+  },
+  "rtol": 1e-05
+ },
+ "ems": {
+  "initial_abs": 1e-07,
+  "initial_rel": 1e-10,
+  "schedule_abs": 1e-07,
+  "post_ems_abs": 0.0001
+ }
+}

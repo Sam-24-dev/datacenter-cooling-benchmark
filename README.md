@@ -1,73 +1,122 @@
-# Comparación de control convencional y predictivo para la refrigeración de un centro de datos simulado
+# Control convencional y predictivo para refrigerar un centro de datos simulado
+
+*[English version](README.en.md)*
+
+Banco de pruebas reproducible para comparar dos formas de controlar la refrigeración de un centro de datos sobre la misma planta de EnergyPlus: un controlador por reglas (RBC) con realimentación y un controlador que elige consignas con un predictor Transformer–GRU, en Singapur y Guayaquil.
 
 ESPOL · Metodología de la Investigación en Computación · Grupo 7 · II PAO 2026
 
-**Estado al 29/11/2026:** avance parcial de resultados. Se caracterizaron las entradas de la simulación; la ejecución de EnergyPlus y la evaluación de los controladores siguen pendientes. Este repositorio conserva el trabajo del Grupo 7 para ese corte. F2B, la primera simulación de 24 h en Singapur, el entrenamiento y la evaluación comparativa siguen pendientes; no se afirma ahorro energético.
+> **Estado al 31/12/2026.** La planta se simula, se mide y se controla. El RBC, el supervisor y el evaluador están programados y probados. **El dataset tiene 0 de 50 episodios, el predictor no está entrenado y todavía no hay comparación entre controladores. No se afirma ningún ahorro.**
 
-## Objetivo
-Evaluar un controlador convencional basado en reglas con realimentación (RBC) y un controlador predictivo basado en un único modelo híbrido Transformer–GRU sobre la planta de refrigeración Xiao–You. Se usarán la carga Earth y los escenarios climáticos de Singapur y Guayaquil, con condiciones equivalentes dentro de cada clima. Las variables de respuesta son la energía eléctrica de refrigeración, los incumplimientos térmicos y el tiempo de decisión. El MAE y RMSE evalúan por separado la precisión del predictor.
+## La pregunta
 
-## Reproducir el avance actual (sin Docker ni GPU)
+¿Cuánto cambia la energía de refrigeración al sustituir un RBC calibrado por un controlador con un único predictor híbrido? Se considera relevante un cambio mayor que ±1 %. También se miden la exposición térmica de los equipos y el tiempo de decisión.
 
-1. Instalar Python 3.12 o 3.13 (los ejemplos usan 3.12) y abrir una terminal en la raíz del repositorio.
-2. Crear un entorno virtual e instalar las dependencias. Ejemplo Windows PowerShell:
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    E["Carga Earth<br/>y clima"] --> P["Planta<br/>EnergyPlus 23.1"]
+    P -->|"cierres horarios medidos"| C{"Controlador"}
+    C --- R["RBC<br/>(implementado)"]
+    C -.- H["Transformer–GRU<br/>(diseñado, sin entrenar)"]
+    C -->|"consigna propuesta"| S["Supervisor común<br/>rampas, límites, protección"]
+    S -->|"cada 15 min"| P
+    P --> V["Evaluador<br/>energía, térmica, validez"]
+```
+
+Los dos controladores ven las mismas señales y pasan por el mismo supervisor. Solo cambia quién decide. Más detalle en la [arquitectura](docs/ARQUITECTURA.md).
+
+## Resultados disponibles
+
+| Resultado | Valor | Qué es |
+|---|---|---|
+| Bajar la condensación de 400 a 300 kg/s, Singapur | −0,962 % (−0,765 % sin ventilador de torre) | Medido en simulación, 48 h |
+| Lo mismo en Guayaquil | −0,949 % (−0,762 %) | Medido en simulación, 48 h |
+| Resolución temporal | 4 pasos por hora; con 1 paso el contraste cambia 1,322 GJ y el límite era 0,404 GJ | Medido en simulación |
+| Carga Earth | 8.760 h, utilización media 0,4963 | Descriptivo |
+| Climas | Singapur 27,95 °C y 81,51 %; Guayaquil 26,01 °C y 74,86 % | Descriptivo |
+
+El primer resultado es el efecto de cambiar **una consigna fija**, con la torre fuera del dominio de su correlación. No es ahorro de un controlador ni superioridad del híbrido. La fiabilidad numérica para comparar estrategias sigue como no concluyente. Todas las tablas están en [results](results/README.md) y todos los límites en [LIMITACIONES](docs/LIMITACIONES.md).
+
+## Instalación rápida
+
+Se necesita Git y Python 3.11 o posterior. No hacen falta Docker, GPU, EnergyPlus ni datos externos.
+
+> Estos comandos bajan `main`. **Si revisas un pull request o buscas la versión que cita un artículo, necesitas otra copia:** los tres casos están en [primeros pasos](docs/EMPEZAR.md#elegir-la-copia-correcta).
+
+Windows PowerShell:
 
 ```powershell
-py -3.12 -m venv .venv
+git clone https://github.com/Sam-24-dev/datacenter-cooling-benchmark.git
+cd datacenter-cooling-benchmark
+py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts/verify_snapshot.py
-.\.venv\Scripts\python.exe scripts/redibujar_figuras.py --out resultados_regenerados
+.\.venv\Scripts\python.exe scripts\verificar.py
 ```
 
-En Linux/WSL:
+Linux o WSL (en Ubuntu puede hacer falta `sudo apt install python3-venv`):
 
 ```bash
-python3.12 -m venv .venv
+git clone https://github.com/Sam-24-dev/datacenter-cooling-benchmark.git
+cd datacenter-cooling-benchmark
+python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/verify_snapshot.py
-.venv/bin/python scripts/redibujar_figuras.py --out resultados_regenerados
+.venv/bin/python scripts/verificar.py
 ```
 
-La regeneración rápida usa las tablas agregadas conservadas en `results/2026-11-29/`. No equivale a recalcular desde datos brutos ni a ejecutar una simulación. La comprobación de integridad no demuestra por sí sola exactitud científica. Los resultados originales permanecen intactos.
+El último comando tarda entre 4 y 8 minutos y debe acabar con `0 FAIL, 0 ERROR`. Los `NOT_RUN` son comprobaciones que necesitan el laboratorio u otro sistema operativo, y cada uno explica por qué. **Nada arranca una simulación al clonar, instalar o probar.**
 
-Para recalcular desde las fuentes originales, seguir [el procedimiento de adquisición](data/README.md). No se incluyen datos brutos ni código de Xiao–You. Tampoco se incluyen los EPW originales. El manifiesto SHA-256 cubre los archivos de este corte, salvo el propio manifiesto.
+Para ver el control en acción sin esperar, con el Python del entorno (`.\.venv\Scripts\python.exe` en Windows):
 
-## Resultados preliminares
+```bash
+.venv/bin/python examples/07_lazo_completo.py
+```
 
-| Indicador de entrada | Valor |
-|---|---:|
-| Registros horarios Earth | 8.760 |
-| Utilización normalizada media Earth | 0,4963 |
-| Temperatura exterior media Singapur | 27,95 °C |
-| Temperatura exterior media Guayaquil | 26,01 °C |
-| Humedad relativa media Singapur | 81,51 % |
-| Humedad relativa media Guayaquil | 74,86 % |
+## Qué se puede reproducir
 
-[Figuras, tablas y resumen de procedencia](results/2026-11-29/README.md). Son resultados de caracterización de entradas, no mediciones de refrigeración.
+| Parte | Estado | Qué hace falta |
+|---|---|---|
+| Figuras, tabla de energía, plan del dataset y pruebas | Reproducible y verificado | Este repositorio |
+| Caracterización completa desde los originales | Reproducible y verificado | Descargar los originales |
+| Planta exacta de los pilotos y carpeta de entradas | Reproducible y verificado, byte a byte | Descargar los originales |
+| Volver a medir los seis pilotos desde sus salidas | Verificado con una copia trasladada de la evidencia | Evidencia privada del laboratorio, que no se distribuye |
+| Repetir una simulación | Documentado, sin verificar fuera del laboratorio | EnergyPlus 23.1.0 en Linux y un contenedor propio |
+| Dataset, entrenamiento y comparación | Pendiente | — |
 
-## Organización
+La [guía de reproducción](docs/REPRODUCIBILIDAD.md) da los comandos y la salida esperada.
 
-- `docs/`: metodología, diagrama, checkpoint y revisión de publicación.
-- `data/`: procedencia e instrucciones; datos brutos solo en una carpeta local excluida por Git.
-- `scripts/`: caracterización y reproducción de figuras, validación de integridad.
-- `results/`: resultados de cada corte, con procedencia y estado.
-- `infra/`: receta preliminar de runtime; construcción pendiente.
-- `src/`: plan de implementación de la planta y los controladores.
-- `experiments/`: protocolo experimental y matriz de casos.
+## Estructura
 
-## Desarrollo posterior
+| Carpeta | Contenido |
+|---|---|
+| [src](src/README.md) | Código científico: controladores, supervisor, evaluador, plan y muestras |
+| [examples](examples/README.md) | Ocho ejemplos cortos con su salida esperada |
+| [scripts](scripts/README.md) | Verificar, diagnosticar, conseguir fuentes, derivar la planta y redibujar |
+| [tests](tests/README.md) | Pruebas con datos sintéticos y regresión opcional con evidencia privada |
+| [results](results/README.md) | Tablas y figuras de cada corte |
+| [data](data/README.md) | Origen, huellas y condiciones de los datos externos |
+| [infra](infra/README.md) | Entorno de simulación |
+| [experiments](experiments/README.md) | Matriz de casos y campañas pendientes |
+| [docs](docs) | Documentación |
 
-Reanudar desde F2A PASS; no repetir F1A/F1B. Continuar con F2B, primera simulación de 24 h en Singapur, verificación de actuadores/medidores, generación de datos y desarrollo de controladores. Véase [checkpoint](docs/CHECKPOINT.md). No ejecutar un entrenamiento ni construir una imagen al clonar este repositorio.
+## Documentación
 
-## Atribución
-- **Xiao–You:** procedencia de la planta de referencia y de la traza Earth utilizada. Se citan el artículo, el commit y los archivos de referencia; no se redistribuyen sus originales.
-- **Climate.OneBuilding / TMYx:** archivos climáticos de Singapur–Changi y Guayaquil–Olmedo (2009–2023), de Linda K. Lawrie y Drury B. Crawley. Se citan y enlazan; no se incluyen sus archivos originales.
-- **Grupo 7 (ESPOL):** metodología y diagrama, protocolo, scripts propios de caracterización y reproducción, agregación de Earth en bloques de 120 h, medias mensuales de los EPW, tablas, figuras, resúmenes y análisis preliminar.
+- **Empezar:** [primeros pasos](docs/EMPEZAR.md) · [glosario](docs/GLOSARIO.md)
+- **Ciencia:** [metodología](docs/METODOLOGIA.md) · [protocolo completo](docs/PROTOCOLO.md) · [datos y muestras](docs/DATOS.md) · [limitaciones](docs/LIMITACIONES.md)
+- **Reproducir:** [guía](docs/REPRODUCIBILIDAD.md) · [figuras y tablas del artículo](docs/REPRODUCIR_ARTICULO.md) · [validación](docs/VALIDACION.md)
+- **Proyecto:** [arquitectura](docs/ARQUITECTURA.md) · [estado](docs/CHECKPOINT.md) · [trazabilidad](docs/TRAZABILIDAD.md) · [cambios](CHANGELOG.md)
+- **Colaborar:** [cómo contribuir](CONTRIBUTING.md) · [guía para revisores](docs/GUIA_REVISION.md) · [guía para asistentes de IA](AGENTS.md)
 
-## Referencias y derechos
+## Referencias
 
-- T. Xiao y F. You, *Leveraging deep reinforcement learning within optimal renewable energy strategies for sustainable AI data centers*, Environmental Science & Technology, DOI: [10.1021/acs.est.5c09990](https://doi.org/10.1021/acs.est.5c09990). [Repositorio de referencia](https://github.com/PEESEgroup/AI-Data-Center-Analysis), commit `9ae176ba43835fe033defd7a43fe79c3aa79c9f2`.
+- T. Xiao y F. You, *Leveraging deep reinforcement learning within optimal renewable energy strategies for sustainable AI data centers*, Environmental Science & Technology 60(1), 522–536, DOI: [10.1021/acs.est.5c09990](https://doi.org/10.1021/acs.est.5c09990). Planta y traza Earth: [repositorio](https://github.com/PEESEgroup/AI-Data-Center-Analysis), commit `9ae176ba43835fe033defd7a43fe79c3aa79c9f2`.
 - L. K. Lawrie y D. B. Crawley, *Development of Global Typical Meteorological Years (TMYx)*, [Climate.OneBuilding.Org](https://climate.onebuilding.org/), archivos 2009–2023.
+- EnergyPlus 23.1.0, [versión oficial](https://github.com/NREL/EnergyPlus/releases/tag/v23.1.0).
 - A. Campoy-Nieves et al., *Sinergym—A virtual testbed for building energy optimization with reinforcement learning*, DOI: [10.1016/j.enbuild.2024.115075](https://doi.org/10.1016/j.enbuild.2024.115075).
 
-La [revisión de publicación y derechos](docs/PUBLICACION.md) distingue los resultados propios de los archivos originales. No se otorga una licencia general sobre el repositorio ni sobre materiales de terceros.
+## Citar y licencia
+
+Para citar este trabajo, indica el nombre del repositorio, «Grupo 7, ESPOL», la fecha y el **commit exacto** que usaste. La forma de citar y de versionar está en [PUBLICACION](docs/PUBLICACION.md#como-citar).
+
+El repositorio **todavía no tiene licencia**: verlo no da permiso para reutilizarlo. Los materiales de terceros no se incluyen y conservan sus condiciones. El único fragmento ajeno, los coeficientes de una correlación de EnergyPlus, lleva su aviso en [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md).

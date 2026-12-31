@@ -1,0 +1,24 @@
+DATOS SINTETICOS: ilustran la logica del codigo, no miden ninguna planta.
+En el paso 3 la zona pasa de 30 C y la planta aplica su propia proteccion en el paso 4.
+
+paso  estado         aire   cond  sumin   agua  canales del supervisor
+   1  NORMAL           900    400  11.00   5.60  []
+   2  NORMAL           900    400  11.00   5.60  []
+   3  NORMAL           900    400  11.00   5.60  []
+   4  PROTECCION      2000   5000  10.00   5.60  ['fan', 'cond', 'air', 'water']
+   5  RECUPERACION    1900   4900  11.00   5.60  ['fan', 'cond', 'air', 'water']
+   6  RECUPERACION    1800   4800  11.00   5.60  ['fan', 'cond', 'air', 'water']
+   7  RECUPERACION    1700   4700  11.00   5.60  ['fan', 'cond', 'air', 'water']
+   8  RECUPERACION    1600   4600  11.00   5.60  ['fan', 'cond', 'air', 'water']
+   9  RECUPERACION    1500   4500  11.00   5.60  ['fan', 'cond', 'air', 'water']
+  10  RECUPERACION    1500   4400  11.00   5.60  ['fan', 'cond', 'air', 'water']
+  11  RECUPERACION    1500   4300  11.00   5.60  ['fan', 'cond', 'air', 'water']
+  12  RECUPERACION    1500   4200  11.00   5.60  ['cond']
+  13  RECUPERACION    1400   4100  11.00   5.60  ['cond']
+  14  RECUPERACION    1400   4000  11.00   5.60  ['cond']
+  15  RECUPERACION    1400   3900  11.00   5.60  ['cond']
+  16  RECUPERACION    1400   3800  11.00   5.60  ['cond']
+  17  RECUPERACION    1300   3700  11.00   5.60  ['cond']
+  18  RECUPERACION    1300   3600  11.00   5.60  ['cond']
+  19  RECUPERACION    1300   3500  11.00   5.60  ['cond']
+  20  RECUPERACION    1300   3400  11.00   5.60  ['cond']

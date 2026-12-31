@@ -1,0 +1,23 @@
+DATOS SINTETICOS: ilustran la logica del codigo, no miden ninguna planta.
+A las horas 5 y 6 entra mas calor del que la planta de juguete puede retirar.
+
+hora  zona max  estado          aplicada: aire cond sumin agua   decision para la hora siguiente
+   1    25.22   NORMAL           900    400  11.00   5.60      900    450  11.00   5.60
+   2    24.04   NORMAL           900    450  11.00   5.60      900    450  11.25   5.85
+   3    24.00   NORMAL           900    450  11.25   5.85      900    450  11.50   6.10
+   4    24.23   NORMAL           900    450  11.50   6.10      900    450  11.75   6.35
+   5    30.89   PROTECCION      1175   1588  11.31   6.16      900    450  11.75   6.35  seguridad  retenida
+   6    24.99   RECUPERACION    1750   4750  11.00   5.60      900    450  11.75   6.35  retenida
+   7    21.69   RECUPERACION    1500   4350  11.00   5.60     1450    450  11.25   5.85  retenida
+   8    19.39   RECUPERACION    1450   3950  11.25   5.85     1400    450  11.50   6.10  retenida
+   9    19.63   RECUPERACION    1400   3550  11.50   6.10     1350    450  11.75   6.35  retenida
+  10    20.15   RECUPERACION    1350   3150  11.75   6.35     1300    450  12.00   6.60  retenida
+  11    20.72   RECUPERACION    1300   2750  12.00   6.60     1250    450  12.25   6.85  retenida
+  12    21.32   RECUPERACION    1250   2350  12.25   6.85     1200    450  12.50   7.10  retenida
+  13    21.95   RECUPERACION    1200   1950  12.50   7.10     1150    450  12.75   7.35  retenida
+  14    22.61   RECUPERACION    1150   1550  12.75   7.35     1100    450  13.00   7.60  retenida
+  15    23.30   RECUPERACION    1100   1150  13.00   7.60     1050    450  13.25   7.85  retenida
+  16    24.04   RECUPERACION    1050    750  13.25   7.85   
+
+Comprobacion aparte del codigo: ninguna consigna decidida cambia mas que su rampa ni sale de la envolvente.
+Decisiones comprobadas: 15

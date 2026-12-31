@@ -1,0 +1,111 @@
+{
+ "modelo": "YorkCalc, MaximalCell",
+ "dominio_relacion_de_caudal": [
+  0.75,
+  1.25
+ ],
+ "climas": {
+  "SGP": {
+   "caudal_diseno_m3s": 3.2594239632658004,
+   "celdas": 2,
+   "relacion_de_calibracion": 1.0090439212276736,
+   "caudal_calibrado_m3s": 3.230210196698035,
+   "una_celda_hasta_kgs": 537.853930538306,
+   "a_30_C": {
+    "300": {
+     "caudal": 300,
+     "celdas": 1,
+     "calibrado_celda": 1608.1250503589401,
+     "relacion": 0.1865526564199959,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "400": {
+     "caudal": 400,
+     "celdas": 1,
+     "calibrado_celda": 1608.1250503589401,
+     "relacion": 0.24873687522666124,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "500": {
+     "caudal": 500,
+     "celdas": 1,
+     "calibrado_celda": 1608.1250503589401,
+     "relacion": 0.3109210940333265,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "600": {
+     "caudal": 600,
+     "celdas": 2,
+     "calibrado_celda": 1608.1250503589401,
+     "relacion": 0.1865526564199959,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "1200": {
+     "caudal": 1200,
+     "celdas": 2,
+     "calibrado_celda": 1608.1250503589401,
+     "relacion": 0.3731053128399918,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "2400": {
+     "caudal": 2400,
+     "celdas": 2,
+     "calibrado_celda": 1608.1250503589401,
+     "relacion": 0.7462106256799836,
+     "dominio": "FUERA_DE_DOMINIO"
+    }
+   }
+  },
+  "GYE": {
+   "caudal_diseno_m3s": 3.25942107610213,
+   "celdas": 2,
+   "relacion_de_calibracion": 1.0090439212276736,
+   "caudal_calibrado_m3s": 3.230207335411614,
+   "una_celda_hasta_kgs": 537.8534541129176,
+   "a_30_C": {
+    "300": {
+     "caudal": 300,
+     "celdas": 1,
+     "calibrado_celda": 1608.123625898583,
+     "relacion": 0.186552821666535,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "400": {
+     "caudal": 400,
+     "celdas": 1,
+     "calibrado_celda": 1608.123625898583,
+     "relacion": 0.24873709555538,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "500": {
+     "caudal": 500,
+     "celdas": 1,
+     "calibrado_celda": 1608.123625898583,
+     "relacion": 0.310921369444225,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "600": {
+     "caudal": 600,
+     "celdas": 2,
+     "calibrado_celda": 1608.123625898583,
+     "relacion": 0.186552821666535,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "1200": {
+     "caudal": 1200,
+     "celdas": 2,
+     "calibrado_celda": 1608.123625898583,
+     "relacion": 0.37310564333307,
+     "dominio": "FUERA_DE_DOMINIO"
+    },
+    "2400": {
+     "caudal": 2400,
+     "celdas": 2,
+     "calibrado_celda": 1608.123625898583,
+     "relacion": 0.74621128666614,
+     "dominio": "FUERA_DE_DOMINIO"
+    }
+   }
+  }
+ }
+}

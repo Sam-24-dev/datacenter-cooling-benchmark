@@ -1,0 +1,336 @@
+[
+ {
+  "publicado": "src/g7/rbc.py",
+  "original": "rbc.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "f24f6835eadfbaadb03a1bbab44867f14af8283a5876023c1fbec2fbf1f232cb",
+  "sha256_publicado": "f24f6835eadfbaadb03a1bbab44867f14af8283a5876023c1fbec2fbf1f232cb",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/estados.py",
+  "original": "estados.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "7969a6ad3fa80da96565d410b383e976f63bcc87d263f7fb5154e0191080c721",
+  "sha256_publicado": "7969a6ad3fa80da96565d410b383e976f63bcc87d263f7fb5154e0191080c721",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/trayectoria.py",
+  "original": "trayectoria.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "9f0cbd80d2a2cc36fa9b99febb8a30c485c71e891184788a0e829fda43394707",
+  "sha256_publicado": "9f0cbd80d2a2cc36fa9b99febb8a30c485c71e891184788a0e829fda43394707",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/politicas.py",
+  "original": "politicas.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "f53b6dede9c4de02ebd0a3b06b2b2fac7eb6daeb2a8ade978cb9de5501949db4",
+  "sha256_publicado": "f53b6dede9c4de02ebd0a3b06b2b2fac7eb6daeb2a8ade978cb9de5501949db4",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/dominio.py",
+  "original": "dominio.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "33dadbe840e163167bf8fe6623e434a05972938e319933e9f9a378f54aabad97",
+  "sha256_publicado": "33dadbe840e163167bf8fe6623e434a05972938e319933e9f9a378f54aabad97",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/muestras.py",
+  "original": "muestras.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "d91ed27842e4fe0eddd619357b98886a50005d362dae755cb91e5913e104ecad",
+  "sha256_publicado": "d91ed27842e4fe0eddd619357b98886a50005d362dae755cb91e5913e104ecad",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/plan_acciones.py",
+  "original": "plan_acciones.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "c4b231aaf690302a281bf5010ebca28f3624086231a4dc120ed906123f8c2757",
+  "sha256_publicado": "c4b231aaf690302a281bf5010ebca28f3624086231a4dc120ed906123f8c2757",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/control_c.py",
+  "original": "control_c.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "13e5aea16d1a5cf7b3d80f32f840101a05e65e2f59352e452d90d5a3c69a03f8",
+  "sha256_publicado": "13e5aea16d1a5cf7b3d80f32f840101a05e65e2f59352e452d90d5a3c69a03f8",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/registro.py",
+  "original": "registro.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "d28b16d24d805b35d938675fc0b99d66de562e1db1b6e148dd2980b07d29498f",
+  "sha256_publicado": "d28b16d24d805b35d938675fc0b99d66de562e1db1b6e148dd2980b07d29498f",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/lector.py",
+  "original": "lector.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "24fbb3995f28e2ae2c7e61f6afafc085143ed37ee1a1f80bb300893f6e12c18c",
+  "sha256_publicado": "24fbb3995f28e2ae2c7e61f6afafc085143ed37ee1a1f80bb300893f6e12c18c",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/contrato_t.py",
+  "original": "contrato_t.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "6c6ecf29ee5bb16c0c385107ac091124be7ca421cd5ebeade62d6756a6681c1b",
+  "sha256_publicado": "6c6ecf29ee5bb16c0c385107ac091124be7ca421cd5ebeade62d6756a6681c1b",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/payload_c.py",
+  "original": "payload_c.py",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "a4d2923dc27c242fb789129debd01aaccd94eddb2428ebed6950792a120ca89c",
+  "sha256_publicado": "a4d2923dc27c242fb789129debd01aaccd94eddb2428ebed6950792a120ca89c",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/umbrales.json",
+  "original": "umbrales.json",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "93ecdac5f276ef60a919daebf25e620ef84ba2639a1bff160a5532934572d1f6",
+  "sha256_publicado": "93ecdac5f276ef60a919daebf25e620ef84ba2639a1bff160a5532934572d1f6",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/validator.py",
+  "original": "validator.py",
+  "origen": "R1",
+  "clase": "identico",
+  "sha256_original": "e3083a6abd14ab8d723a98567c7b825d6756ac5befd13926435022af89b4c679",
+  "sha256_publicado": "e3083a6abd14ab8d723a98567c7b825d6756ac5befd13926435022af89b4c679",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/signals.json",
+  "original": "signals.json",
+  "origen": "R1",
+  "clase": "identico",
+  "sha256_original": "0a95ff92394924d3edf461481b29ed6c7dd5bba83d340193342af5f39b9326b3",
+  "sha256_publicado": "0a95ff92394924d3edf461481b29ed6c7dd5bba83d340193342af5f39b9326b3",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/plan/plan_acciones.json",
+  "original": "plan_acciones.json",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "71b47fcfcaeba890f8fa649a23dd3a04c64b317e3396062854bfafb18c27efc3",
+  "sha256_publicado": "71b47fcfcaeba890f8fa649a23dd3a04c64b317e3396062854bfafb18c27efc3",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/plan/plan_acciones.sha256",
+  "original": "plan_acciones.sha256",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "add2aeb9603d3f5315a285c9bca08143a5968bb6dc190135600f360612b20ea4",
+  "sha256_publicado": "add2aeb9603d3f5315a285c9bca08143a5968bb6dc190135600f360612b20ea4",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/plan/cobertura_prevista.json",
+  "original": "cobertura_prevista.json",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "9a4fe7d9f84a9360be3969b47783ffdfdec34729e416516feb78381c0934659d",
+  "sha256_publicado": "9a4fe7d9f84a9360be3969b47783ffdfdec34729e416516feb78381c0934659d",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/plan/cobertura_prevista.txt",
+  "original": "cobertura_prevista.txt",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "e2996c00faa3febccb4a257e92fd65b47bd9ce4e81c6cc27406d0e7ba7123138",
+  "sha256_publicado": "e2996c00faa3febccb4a257e92fd65b47bd9ce4e81c6cc27406d0e7ba7123138",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/mapa_particion.csv",
+  "original": "mapa_particion.csv",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "8f3223dbf9544c5589d42c34d5e3eae9510f3ee2aa83e78dba2a6d7e3f44d8f0",
+  "sha256_publicado": "8f3223dbf9544c5589d42c34d5e3eae9510f3ee2aa83e78dba2a6d7e3f44d8f0",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/mapa_particion.json",
+  "original": "mapa_particion.json",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "488522caf12335614aee490c706611b660ccee7e9a8543df81a9a3ec737f1cd7",
+  "sha256_publicado": "488522caf12335614aee490c706611b660ccee7e9a8543df81a9a3ec737f1cd7",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/contrato/variables.json",
+  "original": "variables.json",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "f86c0f5ccd6c91fedbce7b061c0acba601ff69d83ab63f417837ce779dcf0512",
+  "sha256_publicado": "f86c0f5ccd6c91fedbce7b061c0acba601ff69d83ab63f417837ce779dcf0512",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/contrato/variables.md",
+  "original": "variables.md",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "83fc2e7692c802f56c3472da5f5938cbbab64c3db485bd7dc3e08e0c3b467c3e",
+  "sha256_publicado": "83fc2e7692c802f56c3472da5f5938cbbab64c3db485bd7dc3e08e0c3b467c3e",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/contrato/torre.json",
+  "original": "torre.json",
+  "origen": "C5",
+  "clase": "identico",
+  "sha256_original": "c4a6604cf5ad1657e7a03d4bc69ae042427f76f13283c90c5c2db251dda555cd",
+  "sha256_publicado": "c4a6604cf5ad1657e7a03d4bc69ae042427f76f13283c90c5c2db251dda555cd",
+  "adaptaciones": []
+ },
+ {
+  "publicado": "src/g7/mixed.py",
+  "original": "mixed.py",
+  "origen": "R1",
+  "clase": "extracto",
+  "sha256_original": "be8cd137db6a1cc931587817b5026da5c427e580e1277b176a2e4a762e3c63b0",
+  "sha256_publicado": "d033d7d3a65718f160a0e8a35df8cbcc92ce6b4027a620aaa885d09372c0fd8e",
+  "adaptaciones": [
+   "solo las definiciones usadas; cada una es copia literal"
+  ]
+ },
+ {
+  "publicado": "src/g7/science.py",
+  "original": "science.py",
+  "origen": "R1",
+  "clase": "extracto",
+  "sha256_original": "a08a66c8716de03d22de96df48ce6dbe7e4f848493a05922220ab37761a0f586",
+  "sha256_publicado": "587d7c2483347c674f6e38daf2a291c1acf1a8593c8f5bd94bb6aa8d7e163b48",
+  "adaptaciones": [
+   "solo las definiciones usadas; cada una es copia literal"
+  ]
+ },
+ {
+  "publicado": "src/g7/sync_earth.py",
+  "original": "sync_earth.py",
+  "origen": "R1",
+  "clase": "extracto",
+  "sha256_original": "fe458be34a37a0340b63fb5d1f7ad5a86e4531ddf0da8857ee85c0e00b0b11a5",
+  "sha256_publicado": "0118f3fb55c3de16550bc7735f18cacd718deaabbe172816f3b40284e49ce2d0",
+  "adaptaciones": [
+   "solo las definiciones usadas; cada una es copia literal"
+  ]
+ },
+ {
+  "publicado": "src/g7/evaluate_r1.py",
+  "original": "evaluate_r1.py",
+  "origen": "R1",
+  "clase": "extracto",
+  "sha256_original": "10cebb7dabf8d60d662023f83650c8b0c6ce5b46177b1ae10fbc79db59b6b921",
+  "sha256_publicado": "8ea754e21369b166dcb85bc84605dcb42648c5d509aba7a44f3615f9f446cf06",
+  "adaptaciones": [
+   "solo las definiciones usadas; cada una es copia literal"
+  ]
+ },
+ {
+  "publicado": "src/g7/evaluate_reference.py",
+  "original": "evaluate_reference.py",
+  "origen": "R1",
+  "clase": "extracto",
+  "sha256_original": "6db4148d2a2e3face3e6aede87646013650a912c1668c7e61ad8d5f26023245f",
+  "sha256_publicado": "349340c8a8c7692d82b110c346ae1ff8f90b17e238ab1e7c58035338b385c0c1",
+  "adaptaciones": [
+   "solo las definiciones usadas; cada una es copia literal"
+  ]
+ },
+ {
+  "publicado": "src/g7/tolerancias.json",
+  "original": "inputs.json (atol, rtol) y protocol.json (tolerances)",
+  "origen": "R1",
+  "clase": "extracto",
+  "sha256_original": [
+   "e3778e7b0c8007c84a3c01a2e1a1798f30d7297bd97d661715eb5b4171fe589c",
+   "8df2ba90c609e7e3b500d10b4c814848846f53b57744d3b56442b05ae61722c1"
+  ],
+  "sha256_publicado": "89e72c7237c11ae8f1a9f79528aab1ab30cf2e224fb1f75469efcc5a385cd0e1",
+  "adaptaciones": [
+   "solo las tolerancias numericas; sin rutas ni datos del equipo"
+  ]
+ },
+ {
+  "publicado": "src/g7/evaluar_c.py",
+  "original": "evaluar_c.py",
+  "origen": "C5",
+  "clase": "adaptado",
+  "sha256_original": "029a3941d8f0c851b6fd61a057f647d8b4707b31b1a77d9c396b7d9ecb93d00b",
+  "sha256_publicado": "1d705de69fd94162d6a96101aa51a20ed30b3241288f74200948d8c9d03e91a6",
+  "adaptaciones": [
+   "docstring",
+   "rutas absolutas y de expedientes sustituidas por rutas.py",
+   "importa rutas.py",
+   "huella del supervisor como constante, en vez de calcularla del archivo",
+   "signals.json del propio paquete",
+   "compara con la constante",
+   "tolerancias del propio paquete",
+   "sin main(): exigia la revision firmada y el lanzador del laboratorio",
+   "sin perfil_serie ni consignas_serie: solo servian para releer una serie diagnostica privada",
+   "las rutas absolutas de freeze.json se traducen al lugar actual de la evidencia; la huella exigida no cambia",
+   "receipt.json con el mismo final de linea en Windows y Linux"
+  ]
+ },
+ {
+  "publicado": "src/g7/transferencia.py",
+  "original": "transferencia.py",
+  "origen": "C5",
+  "clase": "adaptado",
+  "sha256_original": "59feeab4710a9741d63d224c481503ab13a1193846121dad33a0ecef311c9115",
+  "sha256_publicado": "f2975bf8e9e26c4403e4a233b246498f46cdd8a37f3946532f277d87d9e6732d",
+  "adaptaciones": [
+   "docstring",
+   "comentario",
+   "importa rutas.py",
+   "rutas de expedientes en rutas.py",
+   "tolerancias del propio paquete",
+   "sin main(): exigia la revision firmada y el lanzador del laboratorio",
+   "busca las anclas por su lugar actual, no por la ruta historica"
+  ]
+ },
+ {
+  "publicado": "src/g7/evaluar_d.py",
+  "original": "evaluar_d.py",
+  "origen": "C5",
+  "clase": "adaptado",
+  "sha256_original": "afa722e61f18dde8118b3f438ce132314331e345d64aa0d65c5a5f6e455d5192",
+  "sha256_publicado": "3a067f29c3808d69edde1ac87b40c18d22a3a9f844e8828c7b94ea9ddc47c34d",
+  "adaptaciones": [
+   "un comentario sobre sys.path"
+  ]
+ }
+]

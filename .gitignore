@@ -25,6 +25,11 @@ __pycache__/
 *.stat
 *.idf
 *.epJSON
+*.sql
+*.eso
+*.mtr
+*.eio
+*.err
 *.pt
 *.pth
 *.ckpt
@@ -41,3 +46,9 @@ Thumbs.db
 Earth_hourly.csv
 /resultados/
 /.playwright-mcp/
+
+# Configuracion de agentes y notas internas
+/.claude/
+/.codex/
+/.engram/
+/odd/

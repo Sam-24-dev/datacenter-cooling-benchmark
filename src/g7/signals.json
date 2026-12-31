@@ -1,0 +1,443 @@
+[
+  {
+    "code": "outdoor",
+    "name": "Site Outdoor Air DryBulb Temperature",
+    "key": "Environment",
+    "unit": "C",
+    "role": "core",
+    "meter": 0,
+    "aggregation": "Avg"
+  },
+  {
+    "code": "wetbulb",
+    "name": "Site Outdoor Air WetBulb Temperature",
+    "key": "Environment",
+    "unit": "C",
+    "role": "core",
+    "meter": 0,
+    "aggregation": "Avg"
+  },
+  {
+    "code": "zone",
+    "name": "Zone Air Temperature",
+    "key": "DataCenter ZN",
+    "unit": "C",
+    "role": "core",
+    "meter": 0,
+    "aggregation": "Avg"
+  },
+  {
+    "code": "rh_zone",
+    "name": "Zone Air Relative Humidity",
+    "key": "DataCenter ZN",
+    "unit": "%",
+    "role": "core",
+    "meter": 0,
+    "aggregation": "Avg"
+  },
+  {
+    "code": "supply",
+    "name": "System Node Temperature",
+    "key": "CRAH Supply Outlet Node",
+    "unit": "C",
+    "role": "core",
+    "meter": 0,
+    "aggregation": "Avg"
+  },
+  {
+    "code": "condenser",
+    "name": "System Node Temperature",
+    "key": "Condenser Water Loop Supply Outlet Node",
+    "unit": "C",
+    "role": "core",
+    "meter": 0,
+    "aggregation": "Avg"
+  },
+  {
+    "code": "util",
+    "name": "Schedule Value",
+    "key": "DataCenter Equipment_SCH",
+    "unit": "",
+    "role": "core",
+    "meter": 0,
+    "aggregation": "Avg"
+  },
+  {
+    "code": "facility",
+    "name": "Electricity:Facility",
+    "key": "",
+    "unit": "J",
+    "role": "core",
+    "meter": 1,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "cpu",
+    "name": "ITE-CPU:InteriorEquipment:Electricity",
+    "key": "",
+    "unit": "J",
+    "role": "core",
+    "meter": 1,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "purchased",
+    "name": "ElectricityPurchased:Facility",
+    "key": "",
+    "unit": "J",
+    "role": "core",
+    "meter": 1,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "produced",
+    "name": "ElectricityProduced:Facility",
+    "key": "",
+    "unit": "J",
+    "role": "core",
+    "meter": 1,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "water",
+    "name": "Water:Facility",
+    "key": "",
+    "unit": "m3",
+    "role": "core",
+    "meter": 1,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "inlet",
+    "name": "ITE Air Inlet Dry-Bulb Temperature",
+    "key": "LargeDataCenterHighITE StandaloneDataCenter IT equipment 1",
+    "unit": "C",
+    "role": "IT",
+    "meter": 0,
+    "aggregation": "Avg"
+  },
+  {
+    "code": "rh_inlet",
+    "name": "ITE Air Inlet Relative Humidity",
+    "key": "LargeDataCenterHighITE StandaloneDataCenter IT equipment 1",
+    "unit": "%",
+    "role": "IT",
+    "meter": 0,
+    "aggregation": "Avg"
+  },
+  {
+    "code": "chiller",
+    "name": "Chiller Electricity Energy",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "J",
+    "role": "cooling",
+    "meter": 0,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "fan",
+    "name": "Fan Electricity Energy",
+    "key": "CRAH Fan",
+    "unit": "J",
+    "role": "cooling",
+    "meter": 0,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "primary",
+    "name": "Pump Electricity Energy",
+    "key": "Chilled Water Loop Primary Pump",
+    "unit": "J",
+    "role": "cooling",
+    "meter": 0,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "secondary",
+    "name": "Pump Electricity Energy",
+    "key": "Chilled Water Loop Secondary Pump",
+    "unit": "J",
+    "role": "cooling",
+    "meter": 0,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "condpump",
+    "name": "Pump Electricity Energy",
+    "key": "Condenser Water Loop Constant Pump",
+    "unit": "J",
+    "role": "cooling",
+    "meter": 0,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "tower",
+    "name": "Cooling Tower Fan Electricity Energy",
+    "key": "Centrifugal Fan Cycling Open Cooling Tower 40.2 gpm/hp",
+    "unit": "J",
+    "role": "cooling",
+    "meter": 0,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "humid",
+    "name": "Humidifier Electricity Energy",
+    "key": "CRAH Electric Steam Humidifier",
+    "unit": "J",
+    "role": "humidifier",
+    "meter": 0,
+    "aggregation": "Sum"
+  },
+  {
+    "code": "plr",
+    "name": "Chiller Part Load Ratio",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "cycling",
+    "name": "Chiller Cycling Ratio",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "false_load",
+    "name": "Chiller False Load Heat Transfer Energy",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "J",
+    "aggregation": "Sum",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "evap",
+    "name": "Chiller Evaporator Cooling Energy",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "J",
+    "aggregation": "Sum",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "cop",
+    "name": "Chiller COP",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "W/W",
+    "aggregation": "Avg",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "cond_flow",
+    "name": "Chiller Condenser Mass Flow Rate",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "kg/s",
+    "aggregation": "Avg",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "evap_out",
+    "name": "Chiller Evaporator Outlet Temperature",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "C",
+    "aggregation": "Avg",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "cond_in",
+    "name": "Chiller Condenser Inlet Temperature",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "C",
+    "aggregation": "Avg",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "pump_flow",
+    "name": "Pump Mass Flow Rate",
+    "key": "Condenser Water Loop Constant Pump",
+    "unit": "kg/s",
+    "aggregation": "Avg",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "wind",
+    "name": "Generator Turbine Local Wind Speed",
+    "key": "WT1",
+    "unit": "m/s",
+    "aggregation": "Avg",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "wt_ac",
+    "name": "Generator Produced AC Electricity Energy",
+    "key": "WT1",
+    "unit": "J",
+    "aggregation": "Sum",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "pv_dc",
+    "name": "Generator Produced DC Electricity Energy",
+    "key": "PV_farm",
+    "unit": "J",
+    "aggregation": "Sum",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "charge",
+    "name": "Electric Storage Charge Energy",
+    "key": "LiIonBattery",
+    "unit": "J",
+    "aggregation": "Sum",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "discharge",
+    "name": "Electric Storage Discharge Energy",
+    "key": "LiIonBattery",
+    "unit": "J",
+    "aggregation": "Sum",
+    "role": "diagnostic",
+    "meter": 0
+  },
+  {
+    "code": "fan_flow",
+    "name": "Fan Air Mass Flow Rate",
+    "key": "CRAH Fan",
+    "unit": "kg/s",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "return_air",
+    "name": "System Node Temperature",
+    "key": "DataCenter ZN Return Air Node",
+    "unit": "C",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "cond_out",
+    "name": "Chiller Condenser Outlet Temperature",
+    "key": "90.1-2019 WaterCooled  Centrifugal Chiller 0 1230tons 0.6kW/ton",
+    "unit": "C",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "soc",
+    "name": "Electric Storage Battery Charge State",
+    "key": "LiIonBattery",
+    "unit": "Ah",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "cmd_fan",
+    "name": "Schedule Value",
+    "key": "CRAH_Fan_Set",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "cmd_pump",
+    "name": "Schedule Value",
+    "key": "CT_Pump_Set",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "cmd_air",
+    "name": "Schedule Value",
+    "key": "CRAH_T_Set",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "cmd_water",
+    "name": "Schedule Value",
+    "key": "Chiller_T_Set",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "set_air",
+    "name": "Schedule Value",
+    "key": "AHU Supply Temp Sch",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "set_water",
+    "name": "Schedule Value",
+    "key": "Chilled Water Loop Temp - 44F",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "ite_set",
+    "name": "Schedule Value",
+    "key": "ITE_Set",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "charge_set",
+    "name": "Schedule Value",
+    "key": "Charge_Set",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "charge_def",
+    "name": "Schedule Value",
+    "key": "Charge_Def_Set",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  },
+  {
+    "code": "excluded",
+    "name": "Schedule Value",
+    "key": "Chiller_Pump_Set",
+    "unit": "",
+    "aggregation": "Avg",
+    "role": "authority",
+    "meter": 0
+  }
+]

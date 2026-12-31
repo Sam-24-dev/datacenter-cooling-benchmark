@@ -1,0 +1,121 @@
+{
+ "version": "F8-1 (PROTOCOLO_COMPARACION_v3, seccion 5)",
+ "earth_sha256": "6091f601f7d4f689f90f5cccb6e8e51e55ea8b47e4b3c22b294b6000a3873238",
+ "regla": "particion = la del bloque de 4 dias que contiene la hora de origen; comun a los dos climas",
+ "horas": {
+  "entrenamiento": 4920,
+  "validacion": 1920,
+  "prueba": 1920
+ },
+ "horas_de_origen_distintas": 4495,
+ "origenes_compartidos": {
+  "entrenamiento/validacion": 0,
+  "entrenamiento/prueba": 0,
+  "validacion/prueba": 0
+ },
+ "copias_exactas": [
+  {
+   "desfase": 4265,
+   "desde": 0,
+   "hasta": 2071
+  },
+  {
+   "desfase": 4495,
+   "desde": 2072,
+   "hasta": 4264
+  }
+ ],
+ "ventanas_de_copia_dentro_de_su_bloque": true,
+ "dataset": {
+  "episodios": 25,
+  "horas": 4608,
+  "horas_con_respuesta": 4008,
+  "dias_usados_dos_veces": 0,
+  "fuera_de_entrenamiento": []
+ },
+ "calibracion_y_transferencia_fuera_de_entrenamiento": [],
+ "prueba": [
+  [
+   5,
+   183
+  ],
+  [
+   21,
+   199
+  ],
+  [
+   37,
+   215
+  ],
+  [
+   53,
+   231
+  ],
+  [
+   73,
+   251
+  ],
+  [
+   105,
+   293
+  ],
+  [
+   109,
+   297
+  ],
+  [
+   113,
+   301
+  ],
+  [
+   149,
+   337
+  ],
+  [
+   173,
+   361
+  ]
+ ],
+ "validacion": [
+  [
+   9,
+   187
+  ],
+  [
+   13,
+   191
+  ],
+  [
+   25,
+   203
+  ],
+  [
+   45,
+   223
+  ],
+  [
+   93,
+   281
+  ],
+  [
+   117,
+   305
+  ],
+  [
+   121,
+   309
+  ],
+  [
+   133,
+   321
+  ],
+  [
+   141,
+   329
+  ],
+  [
+   153,
+   341
+  ]
+ ]
+}

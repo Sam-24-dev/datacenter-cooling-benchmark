@@ -1,0 +1,18 @@
+DATOS SINTETICOS: ilustran la logica del codigo, no miden ninguna planta.
+Un controlador pide un salto grande: 1500 kg/s, 1000 kg/s, 15,5 C y 10 C desde    900    400  11.00   5.60
+  hora 1:   1000    500  11.50   6.10
+  hora 2:   1100    600  12.00   6.60
+  hora 3:   1200    700  12.50   7.10
+  hora 4:   1300    800  13.00   7.60
+  hora 5:   1400    900  13.50   8.10
+  hora 6:   1500   1000  14.00   8.60
+
+La variante R3 propone siempre 300 kg/s de condensacion. La rampa comun decide cuanto se acerca cada hora:
+  hora 1: propone 300, se aplica 650
+  hora 2: propone 300, se aplica 550
+  hora 3: propone 300, se aplica 450
+  hora 4: propone 300, se aplica 350
+  hora 5: propone 300, se aplica 300
+  hora 6: propone 300, se aplica 300
+
+Fuera de la envolvente no se sale nunca:    900    300  11.00   5.60
