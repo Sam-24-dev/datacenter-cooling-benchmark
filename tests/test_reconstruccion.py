@@ -2,6 +2,7 @@
 import contextlib
 import csv
 import hashlib
+import http.client
 import io
 import json
 import subprocess
@@ -187,18 +188,132 @@ class Fuentes(unittest.TestCase):
             (raw / 'mio').mkdir(parents=True)
             (raw / 'mio/a.csv').write_bytes(b'uno')
             with mock.patch.object(vf, 'TABLA', tabla):
-                self.assertEqual([e for e, *_ in vf.comprobar(raw)], ['PASS', 'NOT_RUN', 'NOT_RUN'])
+                self.assertEqual([e for e, *_ in vf.comprobar(raw)], ['PASS', 'NOT_RUN', 'NOT_RUN', 'NOT_RUN'])
                 with contextlib.redirect_stdout(io.StringIO()) as salida:
                     vf.descargar(raw)
                 self.assertIn('malo.csv ya no es la edicion esperada', salida.getvalue())
-                self.assertEqual([e for e, *_ in vf.comprobar(raw)], ['PASS', 'NOT_RUN', 'PASS'])
+                self.assertEqual([e for e, *_ in vf.comprobar(raw)], ['PASS', 'NOT_RUN', 'PASS', 'PASS'])
                 (raw / 'mio/a.csv').write_bytes(b'tres')
-                self.assertEqual([e for e, *_ in vf.comprobar(raw)], ['FAIL', 'NOT_RUN', 'PASS'])
+                self.assertEqual([e for e, *_ in vf.comprobar(raw)], ['FAIL', 'NOT_RUN', 'PASS', 'PASS'])
 
     def test_la_tabla_real_esta_completa(self):
         filas = vf.esperadas()
         self.assertEqual({(f['archivo'], f['sha256']) for f in filas} >= set(dp.ENTRADAS.items()) | {(pe.EARTH, pe.EARTH_SHA)}, True)
         self.assertTrue(all(len(f['sha256']) == 64 and f['url'].startswith('https://') for f in filas))
+
+
+class Paquetes(unittest.TestCase):
+    """generar_figuras.py lee el ZIP: cuenta como un original mas. Origenes file://, sin red."""
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(prefix='g7 paquetes ')
+        self.addCleanup(t.cleanup)
+        self.t = Path(t.name)
+        self.origen, self.raw = self.t / 'p.zip', self.t / 'raw'
+        self.raw.mkdir()
+        tabla = self.t / 'tabla.csv'
+        with tabla.open('w', newline='') as f:
+            csv.writer(f).writerows([('archivo', 'sha256', 'uso', 'url'), ('c.epw', sha(b'clima'), 'x', self.origen.as_uri()),
+                                     ('c.stat', sha(b'resumen'), 'x', self.origen.as_uri())])
+        parche = mock.patch.object(vf, 'TABLA', tabla)
+        parche.start()
+        self.addCleanup(parche.stop)
+
+    @staticmethod
+    def zip(lugar, **contenido):
+        lugar.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(lugar, 'w') as z:
+            for n, data in contenido.items():
+                z.writestr(n.replace('_', '.'), data)
+
+    def lanzar(self, *opciones):
+        """(codigo de salida, texto) del programa."""
+        with mock.patch.object(sys, 'argv', ['verificar_fuentes.py', str(self.raw), *opciones]), \
+                contextlib.redirect_stdout(io.StringIO()) as salida:
+            return vf.main(), salida.getvalue()
+
+    def estados(self):
+        return [e for e, *_ in vf.comprobar(self.raw)]
+
+    def guardado(self):
+        return sorted(p.name for p in self.raw.rglob('*') if p.is_file())
+
+    BUENO = dict(c_epw=b'clima', c_stat=b'resumen')
+
+    def test_carpeta_vacia_informa_pero_no_vale_como_completa(self):
+        codigo, texto = self.lanzar()
+        self.assertEqual((codigo, texto.count('NOT_RUN ')), (0, 3))
+        self.assertIn('INCOMPLETO', texto)
+        self.assertEqual(self.lanzar('--completo')[0], 3)
+
+    def test_descarga_completa_y_segunda_ejecucion_sin_cambios(self):
+        self.zip(self.origen, **self.BUENO)
+        self.assertEqual(self.lanzar('--descargar')[0], 0)
+        self.assertEqual((self.estados(), self.guardado()), (['PASS'] * 3, ['c.epw', 'c.stat', 'p.zip']))
+        antes = {p: p.stat().st_mtime_ns for p in self.raw.rglob('*')}
+        self.origen.unlink()                    # la segunda no necesita el origen
+        self.assertEqual(self.lanzar('--descargar')[0], 0)
+        self.assertEqual({p: p.stat().st_mtime_ns for p in self.raw.rglob('*')}, antes)
+        self.assertEqual(self.lanzar('--completo')[0], 0)
+
+    def test_zip_erroneo_incompleto_o_ilegible_no_se_conserva(self):
+        for malo in (dict(c_epw=b'otro', c_stat=b'resumen'), dict(c_epw=b'clima'), dict(self.BUENO, d_epw=b'sobra'), None):
+            if malo is None:
+                self.origen.write_bytes(b'esto no es un ZIP')
+            else:
+                self.zip(self.origen, **malo)
+            codigo, texto = self.lanzar('--descargar')
+            self.assertEqual((codigo, self.guardado()), (3, []), malo)
+            self.assertIn('No se guarda', texto)
+        self.zip(self.origen, **self.BUENO)     # y una descarga posterior correcta lo deja todo bien
+        self.assertEqual((self.lanzar('--descargar')[0], self.estados()), (0, ['PASS'] * 3))
+        with zipfile.ZipFile(next(self.raw.rglob('p.zip'))) as z:
+            self.assertEqual(z.read('c.epw'), b'clima')
+
+    def test_con_los_sueltos_correctos_tambien_se_exige_el_zip(self):
+        for n, data in (('c.epw', b'clima'), ('c.stat', b'resumen')):
+            (self.raw / n).write_bytes(data)
+        self.assertEqual(self.estados(), ['PASS', 'PASS', 'NOT_RUN'])
+        self.assertEqual(self.lanzar('--completo')[0], 3)
+        self.zip(self.origen, **self.BUENO)
+        self.assertEqual(self.lanzar('--descargar')[0], 0)
+        self.assertEqual(self.guardado(), ['c.epw', 'c.stat', 'p.zip'])      # sin duplicar los que ya estaban
+
+    def test_zip_propio_distinto_ni_se_acepta_ni_se_pisa(self):
+        suyo = self.raw / 'local/p.zip'
+        self.zip(suyo, c_epw=b'otro', c_stat=b'resumen')
+        antes = suyo.read_bytes()
+        self.assertEqual(self.estados()[2], 'FAIL')
+        self.assertEqual(self.lanzar()[0], 1)
+        self.zip(self.origen, **self.BUENO)
+        codigo, texto = self.lanzar('--descargar')
+        self.assertEqual((codigo, suyo.read_bytes()), (1, antes))
+        self.assertIn('no se sobrescribe', texto)
+
+    def test_descarga_interrumpida_o_sin_respuesta(self):
+        class Cortada(io.BytesIO):
+            def read(self, *a):
+                raise http.client.IncompleteRead(b'PK', 100)
+        for falla in (dict(return_value=Cortada()), dict(side_effect=TimeoutError('sin respuesta'))):
+            with mock.patch.object(vf.urllib.request, 'urlopen', **falla):
+                codigo, texto = self.lanzar('--descargar')
+            self.assertEqual((codigo, self.guardado()), (3, []))
+            self.assertIn('AVISO', texto)
+        self.zip(self.origen, **self.BUENO)
+        self.assertEqual(self.lanzar('--descargar')[0], 0)
+
+    def test_un_corte_al_escribir_no_deja_un_original_a_medias(self):
+        self.zip(self.origen, **self.BUENO)
+        with mock.patch.object(vf.Path, 'replace', side_effect=OSError('corte')):
+            self.assertEqual(self.lanzar('--descargar')[0], 3)
+        self.assertEqual(self.estados(), ['NOT_RUN'] * 3)
+        self.assertEqual((self.lanzar('--descargar')[0], self.guardado()), (0, ['c.epw', 'c.stat', 'p.zip']))
+
+    def test_los_zip_exigidos_son_los_que_lee_generar_figuras(self):
+        import generar_figuras
+        with mock.patch.object(vf, 'TABLA', A / 'data/fuentes_esperadas.csv'):
+            exigidos = {h for dentro in vf.paquetes().values() for n, h in dentro.items() if n.endswith('.epw')}
+        self.assertEqual(exigidos, set(generar_figuras.EPW_SHA.values()))
 
 
 class Diagnostico(unittest.TestCase):

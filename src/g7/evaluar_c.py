@@ -23,7 +23,7 @@ import validator                      # noqa: E402
 from evaluate_reference import warnings      # noqa: E402  contador SimHVAC historico
 from science import expected_it              # noqa: E402
 from sync_earth import effective             # noqa: E402
-from rutas import CSV, RUN_R1                # noqa: E402  evidencia externa opcional; no se lee al importar
+from rutas import CSV, LAB, PREVIA, RUN_R1   # noqa: E402  evidencia externa opcional; no se lee al importar
 
 UMBRALES = json.loads((CAND / 'umbrales.json').read_bytes())
 # huella del supervisor de contenedores que firmo los recibos; ese archivo no se publica
@@ -235,6 +235,35 @@ def relectura(reg, ensayo):
     return need(sin(reg['decisiones']) == sin(contrato.decisiones), 'decisiones distintas de las repetidas')
 
 
+def ubicar(ancla, prueba):
+    """Donde esta ahora un archivo anclado. La ruta escrita en freeze.json es la del equipo de origen: aqui dice que archivo es, y se
+    busca en su lugar de <G7_LAB> (docs/REPRODUCIBILIDAD.md). Solo si ahi no hay nada se mira la original. La huella decide siempre."""
+    p = ancla.replace('\\', '/').split('/')
+    # un ensayo no se ancla a si mismo: con su mismo nombre es un intento de otra campana, y va a referencias/
+    otros = {*ENSAYOS, *UMBRALES['transferencia']} - {prueba.absolute().name}
+    piloto = next((i for i, n in enumerate(p) if n in otros), None)
+    ref = next((i for i in range(len(p)) if p[i:i + 2] == ['run', 'ref']), None)
+    if p[-1] == CSV.name:
+        lugar = CSV
+    elif ref is not None:
+        lugar = RUN_R1.joinpath(*p[ref + 2:])
+    elif piloto is not None:
+        lugar = (prueba.parent if (prueba.parent / p[piloto]).is_dir() else PREVIA).joinpath(*p[piloto:])
+    else:
+        lugar = LAB.joinpath('referencias', *p[p.index('evidence') + 1 if 'evidence' in p else -1:])
+    return Path(ancla) if not lugar.exists() and Path(ancla).is_file() else lugar
+
+
+def anclas(prueba):
+    """{lugar actual: huella} de lo anclado. Dos huellas distintas para un mismo lugar no se resuelven por el nombre: es una duda."""
+    out = {}
+    for ancla, digest in obj(prueba / 'freeze.json').get('anchors', {}).items():
+        lugar = ubicar(ancla, prueba)
+        if out.setdefault(lugar, digest) != digest:
+            raise LookupError(f'ancla ambigua {ancla}: hay otra distinta para {lugar}')
+    return out
+
+
 def cadena(prueba):
     """S_run/receipt.json -> S_run/outputs.json -> run/outputs.json -> cada archivo; y lo congelado."""
     recibo, outs = obj(prueba / 'S_run/receipt.json'), obj(prueba / 'S_run/outputs.json')
@@ -253,8 +282,13 @@ def cadena(prueba):
     congelado = obj(prueba / 'freeze.json')
     for name, digest in congelado['files'].items():
         need(sha(prueba / name) == digest, 'archivo congelado alterado ' + name)
-    for name, digest in congelado['anchors'].items():
-        need(sha(name) == digest, 'ancla alterada ' + name)
+    congelado['anchors']            # sin esa clave no hay nada que creer
+    ancladas = anclas(prueba)
+    faltan = [lugar for lugar in ancladas if not lugar.is_file()]
+    for lugar, digest in ancladas.items():
+        need(lugar in faltan or sha(lugar) == digest, f'ancla alterada {lugar}')
+    if faltan:      # falta de evidencia, no una infraccion comprobada
+        raise FileNotFoundError(f'faltan {len(faltan)} de {len(ancladas)} anclas: ' + ', '.join(map(str, faltan)))
     return True
 
 
@@ -349,7 +383,7 @@ def conciliar(prueba, P, destino):
             w.writerow(['paso', 'senal', 'api', 'sql', 'limite'])
             w.writerows(rows)
         outputs[name] = sha(destino / name)
-    with (destino / 'receipt.json').open('x') as f:
+    with (destino / 'receipt.json').open('x', newline='\n') as f:      # misma huella en Windows
         json.dump(dict(scientific_validation_pass=True, sql=sha(sql_path), API_SQL=len(api),
                        readbacks_SQL=len(readbacks), crosschecks=crosschecks, outputs=outputs), f, indent=2)
 
@@ -603,11 +637,12 @@ def distintos(a, b):
 
 def anclas_de_anteriores(base, nombre):
     """El freeze.json de <nombre> ancla, tal como estan, los archivos de todos sus anteriores."""
-    anclas = guardado(base, nombre, 'freeze.json').get('anchors', {})
+    guardado(base, nombre, 'freeze.json')
+    ancladas = anclas(base / nombre)
     for previo in ENSAYOS[:ENSAYOS.index(nombre)]:
         for rel in ANCLADOS:
             path = base / previo / rel
-            exigir(path.is_file() and anclas.get(str(path)) == sha(path),
+            exigir(path.is_file() and ancladas.get(path) == sha(path),
                    f'ancla de {nombre}: {previo}/{rel} no coincide o falta')
 
 

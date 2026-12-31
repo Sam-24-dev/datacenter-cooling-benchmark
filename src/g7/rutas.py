@@ -10,4 +10,5 @@ LAB = Path(os.environ.get('G7_LAB') or Path(__file__).resolve().parents[2] / 'lo
 CSV = LAB / 'Earth_hourly.csv'              # carga horaria original
 RUN_R1 = LAB / 'dimensionamiento'           # corrida de dimensionamiento: effective.json y sus salidas
 PREVIA = LAB / 'pilotos'                    # C1, C2, C3, T1, T2 y T3
+# LAB / 'referencias': lo demas que anclan los pilotos, con el nombre de su expediente (evaluar_c.ubicar)
 C1 = PREVIA / 'C1'                          # 400 kg/s en Singapur, referencia de su clima

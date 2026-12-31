@@ -57,6 +57,7 @@ class VariosDias(Base):
         self.assertEqual(self.m['fallos'], {})
         self.assertTrue(all(self.m['controles'][c] for c in ev.VALIDEZ))
         recibo = obj(self.bueno / 'validacion/receipt.json')
+        self.assertNotIn(b'\r', (self.bueno / 'validacion/receipt.json').read_bytes())     # su huella debe ser igual en Windows
         self.assertEqual((recibo['API_SQL'], recibo['readbacks_SQL']), (15 * 288, 12 * 288))
         self.assertEqual((len(self.m['horas']['it']), len(self.m['pasos']['sup'])), (72, 288))
         lectura, fallos, info = ev.admisibilidad(self.m, U)

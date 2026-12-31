@@ -290,7 +290,7 @@
   "origen": "C5",
   "clase": "adaptado",
   "sha256_original": "029a3941d8f0c851b6fd61a057f647d8b4707b31b1a77d9c396b7d9ecb93d00b",
-  "sha256_publicado": "f09ef194cbafeeaa71d94bbbfc20b814f347d08c8e245e46ddc86b6ce23dcd1e",
+  "sha256_publicado": "1d705de69fd94162d6a96101aa51a20ed30b3241288f74200948d8c9d03e91a6",
   "adaptaciones": [
    "docstring",
    "rutas absolutas y de expedientes sustituidas por rutas.py",
@@ -300,7 +300,9 @@
    "compara con la constante",
    "tolerancias del propio paquete",
    "sin main(): exigia la revision firmada y el lanzador del laboratorio",
-   "sin perfil_serie ni consignas_serie: solo servian para releer una serie diagnostica privada"
+   "sin perfil_serie ni consignas_serie: solo servian para releer una serie diagnostica privada",
+   "las rutas absolutas de freeze.json se traducen al lugar actual de la evidencia; la huella exigida no cambia",
+   "receipt.json con el mismo final de linea en Windows y Linux"
   ]
  },
  {
@@ -309,14 +311,15 @@
   "origen": "C5",
   "clase": "adaptado",
   "sha256_original": "59feeab4710a9741d63d224c481503ab13a1193846121dad33a0ecef311c9115",
-  "sha256_publicado": "57b4976dd22bdb1ccfc7df49dfd6b9ea3029c64822834aab624ab4555d675c6a",
+  "sha256_publicado": "f2975bf8e9e26c4403e4a233b246498f46cdd8a37f3946532f277d87d9e6732d",
   "adaptaciones": [
    "docstring",
    "comentario",
    "importa rutas.py",
    "rutas de expedientes en rutas.py",
    "tolerancias del propio paquete",
-   "sin main(): exigia la revision firmada y el lanzador del laboratorio"
+   "sin main(): exigia la revision firmada y el lanzador del laboratorio",
+   "busca las anclas por su lugar actual, no por la ruta historica"
   ]
  },
  {

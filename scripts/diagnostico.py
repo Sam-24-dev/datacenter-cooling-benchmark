@@ -2,12 +2,14 @@
 
     python scripts/diagnostico.py
     python scripts/diagnostico.py --fuentes data/raw --energyplus /ruta/EnergyPlus-23.1.0-87ed9199d4-Linux-Ubuntu22.04-x86_64
+    python scripts/diagnostico.py --laboratorio /ruta/a/la/evidencia        solo con evidencia privada
 
 Los niveles son los de docs/REPRODUCIBILIDAD.md. PASS: comprobado aqui. FALTA: no esta. DISTINTO: esta, pero no es la version probada.
 """
 import argparse
 import hashlib
 import importlib.metadata
+import os
 import platform
 import re
 import shutil
@@ -66,6 +68,42 @@ def fuentes(carpeta):
             yield 'FALTA', f'planta derivada, {nombre}', str(exc)
 
 
+def rutas():
+    """El modulo con los lugares de la evidencia. Lee G7_LAB al importarse, por eso no se importa arriba."""
+    sys.path.insert(0, str(RAIZ / 'src/g7'))
+    import rutas as modulo
+    return modulo
+
+
+def laboratorio():
+    """Cada piloto y lo que ancla. PASS: verificado. FALTA: ausente o incompleto. DISTINTO: alterado o ambiguo. Solo lee."""
+    lugares = rutas()
+    import evaluar_c as ev
+    yield 'PASS' if lugares.CSV.is_file() else 'FALTA', 'Earth_hourly.csv', 'carga horaria'
+    yield 'PASS' if (lugares.RUN_R1 / 'effective.json').is_file() else 'FALTA', 'dimensionamiento/', 'corrida que fijo los tamanos'
+    # medicion, lectura y validacion no entran en la cadena de su propio piloto: solo se mira que esten
+    sueltos = ('medicion.json', 'lectura.json', 'validacion/receipt.json', 'S_run/inspect-after.json')
+    for n in (*ev.ENSAYOS, *ev.UMBRALES['transferencia']):
+        p = lugares.PREVIA / n
+        if not p.is_dir():
+            yield 'FALTA', f'piloto {n}', 'no esta su carpeta'
+            continue
+        try:
+            ev.cadena(p)
+            faltan = [x for x in sueltos if not (p / x).is_file()]
+            fuera = [str(x) for x in ev.anclas(p) if not x.is_relative_to(lugares.LAB)]
+            if faltan:
+                yield 'FALTA', f'piloto {n}', 'falta ' + ', '.join(faltan)
+            elif fuera:
+                yield 'FALTA', f'piloto {n}', f'verificado, pero {len(fuera)} anclas siguen en su ruta de origen y no en esta copia: ' + ', '.join(fuera)
+            else:
+                yield 'PASS', f'piloto {n}', 'cadena y anclas verificadas dentro de esta copia'
+        except OSError as exc:
+            yield 'FALTA', f'piloto {n}', str(exc)
+        except (ValueError, LookupError) as exc:
+            yield 'DISTINTO', f'piloto {n}', str(exc)
+
+
 def motor(carpeta):
     """Solo compara archivos: no los carga ni los ejecuta."""
     for nombre, esperada in MOTOR.items():
@@ -85,10 +123,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--fuentes', type=Path, default=RAIZ / 'data/raw')
     ap.add_argument('--energyplus', type=Path, help='carpeta del paquete oficial ya extraido')
+    ap.add_argument('--laboratorio', type=Path, help='carpeta con la evidencia privada (G7_LAB); solo se lee')
     a = ap.parse_args()
+    if a.laboratorio:
+        os.environ['G7_LAB'] = str(a.laboratorio.resolve())
     niveles = (('Nivel 1. Reproduccion inmediata', [*python_y_paquetes(), *copia()]),
                ('Nivel 2. Con originales externos', list(fuentes(a.fuentes))),
-               ('Nivel 3. Simulacion fisica', list(motor(a.energyplus))))
+               ('Nivel 3. Simulacion fisica', list(motor(a.energyplus))),
+               *([('Evidencia privada', list(laboratorio()))] if a.laboratorio else []))
     for titulo, filas in niveles:
         faltan = sum(estado != 'PASS' for estado, *_ in filas)
         print(f'\n{titulo}: ' + ('listo' if not faltan else f'{faltan} por resolver'))

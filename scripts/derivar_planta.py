@@ -140,7 +140,8 @@ def dia_de_dimensionamiento(p, _):
 
 
 def carga_de_diseno(p, _):
-    """Con 0,45 los equipos se dimensionaban para menos de la mitad de la carga publicada."""
+    """Dimensionar con la carga completa. 0,45 es lo que trae este archivo; el de evaluacion de Xiao-You ya trae 1.
+    La carga Earth se aplica despues, por la API, y no interviene en los tamanos."""
     p['Schedule:Constant']['ITE_Set']['hourly_value'] = 1
 
 

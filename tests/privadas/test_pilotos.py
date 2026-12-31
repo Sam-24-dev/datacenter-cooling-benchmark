@@ -92,6 +92,18 @@ class MedicionGuardada(unittest.TestCase):
     def test_t3(self): self.recalcular('T3')
 
 
+class Acreditacion(unittest.TestCase):
+    """La via con que el laboratorio cree un ensayo anterior: recalcularlo y comprobar que los siguientes lo anclan."""
+
+    def test_c1_c2_c3(self):
+        previos = {}
+        for n in ev.ENSAYOS:
+            previos[n] = ev.acreditar(PILOTOS, n, previos)
+
+    def test_t3_y_todo_lo_que_ancla(self):
+        self.assertEqual(tr.acreditar(PILOTOS, 'T3')[1]['lectura'], 'ACEPTADO')
+
+
 class Torre(unittest.TestCase):
     def test_una_celda_reproduce_la_energia_medida(self):
         """La relacion sin recortar y una celda explican el ventilador medido en T1; con dos celdas, no."""
@@ -260,6 +272,14 @@ class Planta(unittest.TestCase):
             hecho = preparar_episodio.archivos(n, fuentes)
             for x in ('ensayo.json', 'earth.json'):
                 self.assertEqual(hecho[x], (PILOTOS / n / x).read_bytes(), (n, x))
+
+    def test_la_planta_de_dimensionamiento_es_la_efectiva_con_otra_sangria(self):
+        """El laboratorio guardo dos serializaciones del mismo JSON: la preparada (2 espacios) y la que leyo el motor (4)."""
+        efectiva = (rutas.RUN_R1 / ev.obj(rutas.RUN_R1 / 'effective.json')['building']).read_bytes()
+        planta = json.loads(efectiva)
+        self.assertEqual(json.dumps(planta, indent=4).encode(), efectiva)
+        self.assertEqual(derivar_planta.huella(json.dumps(planta, indent=2).encode()), derivar_planta.CONOCIDAS[None])
+        self.assertEqual(planta['Schedule:Constant']['ITE_Set']['hourly_value'], 1)
 
 
 if __name__ == '__main__':

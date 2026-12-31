@@ -19,7 +19,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 PRUEBAS = RAIZ / 'tests'
 UNITARIAS = ('test_rbc', 'test_supervisor', 'test_dominio', 'test_plan', 'test_muestras', 'test_registro', 'test_repositorio',
-             'test_resultados', 'test_reconstruccion', 'test_ejemplos')
+             'test_resultados', 'test_reconstruccion', 'test_evidencia', 'test_ejemplos')
 ESTADOS = ('PASS', 'FAIL', 'ERROR', 'NOT_RUN')
 
 

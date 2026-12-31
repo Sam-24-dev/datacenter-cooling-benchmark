@@ -445,10 +445,11 @@ def acreditar(base, nombre):
         ev.exigir(a == b, f'{nombre}: validacion/ no coincide con lo recalculado')
     campos = ev.distintos(lectura, json.loads(json.dumps(lectura_de(nombre, nueva, control))))
     ev.exigir(not campos, f'{nombre}: lectura.json no coincide en {campos}')
-    anclas = ev.guardado(base, nombre, 'freeze.json').get('anchors', {})
+    ev.guardado(base, nombre, 'freeze.json')
+    anclas = ev.anclas(base / nombre)
     anteriores = [C1] + [lugar(base, n) / n for n in ENSAYOS[:ENSAYOS.index(nombre)]]
     for path in (d / rel for d in anteriores for rel in ev.ANCLADOS):
-        ev.exigir(path.is_file() and anclas.get(str(path)) == ev.sha(path), f'ancla de {nombre}: {path}')
+        ev.exigir(path.is_file() and anclas.get(path) == ev.sha(path), f'ancla de {nombre}: {path}')
     return nueva, lectura
 
 

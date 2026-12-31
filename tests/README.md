@@ -10,6 +10,7 @@ python scripts/verificar.py
 | Unitaria portable, solo Linux | `test_registro` | Linux |
 | Integración sintética | `test_adaptador`, `test_adaptador_dataset`, `test_evaluador`, `test_evaluador_dataset`, `test_transferencia` y sus variantes, `test_avisos` | Cualquier equipo |
 | Reconstrucción y ejemplos | `test_reconstruccion`, `test_ejemplos` | Cualquier equipo |
+| Traslado de la evidencia, con archivos inventados | `test_evidencia` | Cualquier equipo |
 | Integración sintética, solo Linux | `test_transferencia_barrido`: 72.576 casos | Linux |
 | Regresión con evidencia privada | `privadas/test_pilotos` | Solo con `G7_LAB` |
 | Integración física | Ninguna en este repositorio | Laboratorio |
@@ -22,7 +23,7 @@ Las de integración sintética recorren el adaptador y el evaluador completos co
 
 ## Origen
 
-La mayoría procede de la batería del laboratorio, en la versión del 30/12/2026. `test_reconstruccion`, `test_ejemplos`, `test_repositorio` y `test_resultados` se escribieron para este repositorio. Las que dependían de evidencia real se separaron: las trasladables pasaron a `privadas/` y las de operación interna no se publican. Cambió de dónde sale el dato de entrada, no lo que se exige. Hay una excepción: el laboratorio regeneraba el plan con un Python fijo y pedía los mismos bytes. Aquí se piden los mismos bytes solo si coinciden las versiones de Python y NumPy; si no, el mismo contenido salvo esas dos versiones anotadas. El laboratorio tiene su propia batería, más amplia. Sus cifras no son las de este repositorio.
+La mayoría procede de la batería del laboratorio, en la versión del 30/12/2026. `test_reconstruccion`, `test_evidencia`, `test_ejemplos`, `test_repositorio` y `test_resultados` se escribieron para este repositorio. Las que dependían de evidencia real se separaron: las trasladables pasaron a `privadas/` y las de operación interna no se publican. Cambió de dónde sale el dato de entrada, no lo que se exige. Hay una excepción: el laboratorio regeneraba el plan con un Python fijo y pedía los mismos bytes. Aquí se piden los mismos bytes solo si coinciden las versiones de Python y NumPy; si no, el mismo contenido salvo esas dos versiones anotadas. El laboratorio tiene su propia batería, más amplia. Sus cifras no son las de este repositorio.
 
 ## Reglas
 
