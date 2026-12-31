@@ -1,14 +1,57 @@
-# Publicación, atribución y derechos
+# Publicación, derechos y cita
 
-El corte del 29/11/2026 contiene la metodología, el diagrama, el código de análisis y reproducción, las tablas agregadas, las figuras y los resúmenes elaborados por el Grupo 7 (ESPOL). La autoría de esas transformaciones no implica autoría ni una licencia sobre las fuentes originales.
+## Situación de la licencia
 
-| Material original | Evidencia revisada | Decisión para este repositorio |
-| --- | --- | --- |
-| Traza Earth, distribuida en el repositorio de Xiao–You | [Árbol fijado](https://github.com/PEESEgroup/AI-Data-Center-Analysis/tree/9ae176ba43835fe033defd7a43fe79c3aa79c9f2) y [README de esa revisión](https://github.com/PEESEgroup/AI-Data-Center-Analysis/blob/9ae176ba43835fe033defd7a43fe79c3aa79c9f2/README.md). No se encontró una licencia explícita que cubra el CSV. El [artículo](https://doi.org/10.1021/acs.est.5c09990) se cita como referencia, no como permiso. | No incluir el CSV horario. Sí incluir los 73 agregados de 120 h, las estadísticas y la figura generados por el grupo, con atribución. |
-| Código y planta original de Xiao–You | En el árbol fijado no se encontró un archivo de licencia ni una concesión explícita en su README para el código o los modelos. No se presume MIT ni se extrapola la licencia de otros repositorios. | No incluir código, modelos, binarios ni pesos de terceros. Enlazar el commit y los identificadores en [procedencia](../data/README.md). |
-| EPW Singapur–Changi (486980), 2009–2023 | [Índice oficial](https://climate.onebuilding.org/WMO_Region_5_Southwest_Pacific/SGP_Singapore/index.html) y [ZIP de la estación](https://climate.onebuilding.org/WMO_Region_5_Southwest_Pacific/SGP_Singapore/SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.zip). No se verificó una licencia oficial explícita de redistribución aplicable a ese archivo. | No incluir el EPW ni el ZIP. Sí incluir las medias mensuales y figuras propias del grupo. |
-| EPW Guayaquil–Olmedo (842030), 2009–2023 | [Índice oficial](https://climate.onebuilding.org/WMO_Region_3_South_America/ECU_Ecuador/index.html) y [ZIP de la estación](https://climate.onebuilding.org/WMO_Region_3_South_America/ECU_Ecuador/GY_Guayas/ECU_GY_Guayaquil-Olmedo.Intl.AP.842030_TMYx.2009-2023.zip). No se verificó una licencia oficial explícita de redistribución aplicable a ese archivo. | No incluir el EPW ni el ZIP. Sí incluir las medias mensuales y figuras propias del grupo. |
+**Este repositorio no tiene licencia.** Mientras no la tenga, se puede leer y citar, pero no reutilizar ni redistribuir. Elegirla corresponde a quienes tienen la autoría, no a quien mantiene el repositorio.
 
-La atribución climática sigue la [referencia de Climate.OneBuilding](https://climate.onebuilding.org/): Lawrie, Linda K. y Drury B. Crawley (2026), *Development of Global Typical Meteorological Years (TMYx)*. La edición analizada es 2009–2023, no 2026. El artículo de Xiao–You pertenece a *Environmental Science & Technology*, 60(1), 522–536; su PDF y material suplementario no se incluyen.
+La autoría de las transformaciones del grupo no implica autoría ni licencia sobre las fuentes originales. Que una fuente sea pública no equivale a permiso para redistribuirla.
 
-La disponibilidad pública de una fuente no equivale a permiso de redistribución. No se declara una licencia general. Cualquier incorporación futura de material original requiere confirmar los derechos aplicables al archivo específico y conservar sus avisos y condiciones. No se publican documentos internos de la asignatura, datos personales de los integrantes, capturas privadas, credenciales ni registros operativos internos.
+## Qué se incluye y qué no
+
+| Material | Decisión | Motivo |
+|---|---|---|
+| Código propio de controladores, adaptador, evaluador, plan y muestras | Se incluye | Trabajo del grupo. [Procedencia](../src/procedencia.json) archivo por archivo |
+| Programa que deriva la planta | Se incluye | Describe cambios y lee el original de cada usuario. No contiene la planta |
+| Agregados de pilotos, carga y clima, y figuras | Se incluyen | Transformaciones del grupo, con atribución. No hay registros horarios |
+| Mapa de partición y plan | Se incluyen | Índices de hora y consignas propias, sin valores de la carga |
+| Coeficientes de YorkCalc y textos de avisos de EnergyPlus | Se incluyen con su licencia | [Aviso de terceros](../THIRD_PARTY_NOTICES.md) |
+| Nombres de objetos y señales de la planta | Se incluyen | Identificadores necesarios para leer las salidas |
+| Planta de referencia y derivada, y sus curvas | No | De terceros, sin licencia explícita |
+| Traza Earth, EPW, STAT y DDY | No | Sin permiso de redistribución verificado |
+| SQL, ESO y registros por paso | No | Volumen y contenido de terceros |
+| EnergyPlus | No | Se obtiene del proyecto oficial |
+| Lanzador, autorizaciones y revisiones | No | Operación interna |
+
+Las condiciones de cada fuente externa están en [data/README.md](../data/README.md#condiciones-de-uso).
+
+## Como citar
+
+Mientras no haya una versión publicada con DOI:
+
+> Grupo 7, ESPOL (2026). *datacenter-cooling-benchmark: control convencional y predictivo para refrigerar un centro de datos simulado* [software]. Commit `<commit completo>`. https://github.com/Sam-24-dev/datacenter-cooling-benchmark
+
+El commit se obtiene con `git rev-parse HEAD`. La lista de autores, sus identificadores y el DOI se añadirán en un `CITATION.cff` cuando el equipo los confirme. Aquí no se inventan.
+
+Si usas la planta o la carga, cita también a Xiao y You; si usas el clima, a Lawrie y Crawley. Las referencias están en el [README](../README.md#referencias).
+
+## Versiones
+
+| Momento | Etiqueta prevista | Para qué |
+|---|---|---|
+| Corte publicado y revisado por el equipo | `v0.2.0` | Referencia del avance |
+| Dataset cerrado | `v0.3.0` | Fijar datos y código de calibración |
+| Todo sellado, antes de abrir la prueba | `v0.4.0` | Demostrar que nada cambió después |
+| Envío del artículo | `v1.0.0` | La versión que cita el artículo |
+
+- El artículo citará la etiqueta **y** el commit completo. Las etiquetas pueden moverse; un commit no.
+- Cada etiqueta exige `python scripts/verificar.py` sin fallos y una entrada en [CHANGELOG](../CHANGELOG.md).
+- Con licencia y autoría confirmadas, una versión puede archivarse en Zenodo para obtener un DOI. Hoy no se ha creado nada allí.
+
+Las etiquetas son una propuesta: todavía no existe ninguna.
+
+## Antes de añadir material
+
+1. Confirmar los derechos del archivo concreto y conservar sus avisos.
+2. No publicar datos personales, claves, rutas de equipos, capturas ni registros internos.
+3. No publicar análisis de las ventanas reservadas para prueba.
+4. Revisar también el historial de Git, no solo el árbol final.

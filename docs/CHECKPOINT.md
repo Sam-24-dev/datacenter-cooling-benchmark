@@ -1,27 +1,49 @@
-# Continuidad técnica — corte 29/11/2026
+# Estado del proyecto
 
-| Fase | Estado | Evidencia |
+## Corte del 31/12/2026
+
+| Trabajo | Estado | Límite |
 |---|---|---|
-| F0 | PASS histórico | 14 comprobaciones de entorno |
-| F1A | PASS histórico | 112 archivos versionados verificados; commit fijado |
-| F1B | PASS histórico | 214 archivos extraídos; VERSION.txt 3.3.3 |
-| F2A local y daemon | PASS histórico | Docker Engine 29.9.2; 16 CPU; 7,42 GiB; informe SHA-256 `70d85b082866bcab8d2459dacebf94c2ff48dced4ab296f139e661da3a87722e` |
-| F2B | Preparada, sin ejecución confirmada | Script revisado y receta V2 |
-| EnergyPlus 24 h | Pendiente | Sin registros de simulación verificados |
-| RBC y Transformer–GRU | Pendiente | Sin entrenamiento ni evaluación completada |
+| Entorno con EnergyPlus 23.1.0 | Funciona | Solo en el laboratorio |
+| Medición por la API | Comprobada contra SQL, ESO y MTR | En los pilotos ejecutados |
+| Autoridad de los cuatro controles | Confirmada | La temperatura de suministro responde solo en parte |
+| Carga Earth sincronizada | Comprobada | El primer ensayo quedó sin cierre formal por un fallo del recibo, ya corregido |
+| Dimensionamiento | Corregido | El límite provisional de 580 kg/s se retiró |
+| Resolución temporal | 4 pasos por hora | No demuestra convergencia |
+| Transferencia a Guayaquil | Terminada | 300 kg/s aceptado solo dentro del simulador |
+| RBC, supervisor y evaluador | Programados y probados | RBC sin calibrar |
+| Generador del dataset y muestras | Programados y probados con datos sintéticos | El adaptador ampliado no ha corrido con el motor real |
+| Revisión del código del dataset | Revisión técnica asistida por IA favorable | **Falta la revisión humana formal** |
+| Protocolo v3.1 | Adoptado según declaración del responsable | **Falta el acta escrita** |
+| Adenda 1, revisión B | Revisión técnica favorable | **Falta decidir su adopción** |
+| Dataset | 0 de 50 episodios | Dos tandas pendientes: 4 y 46 |
+| Transformer–GRU | Diseñado | Sin programar, entrenar ni evaluar |
+| Comparación RBC–híbrido | Pendiente | Sin resultados |
 
-Estos estados se basan en los registros de ejecución comunicados por el equipo, no en una nueva ejecución de la planta.
+El registro del laboratorio cuenta **30 arranques del motor y 27 completados**, incluidos los de diagnóstico. La fiabilidad numérica para comparar estrategias sigue como `NUMERICALLY_INCONCLUSIVE`.
 
-El paquete reproducible y los scripts operativos de F2A/F2B se conservan en el entorno del equipo; no forman parte del corte público. No se publican registros del equipo ni identificadores del motor.
+### Pendiente, en orden
 
-Antes de F2B, verificar si Docker Desktop se actualizó y si el motor conserva la identidad y las capacidades esperadas. No cambiar globalmente Docker, no limpiar imágenes o volúmenes ajenos y no ejecutar procedimientos históricos a ciegas. La receta original V2 es Ubuntu 22.04/Python 3.10; el objetivo científico es EnergyPlus 23.1.0 con Sinergym modificado 3.3.3, cuya compatibilidad sigue pendiente de prueba.
+1. Revisar el código del dataset por parte de una persona y dejar por escrito la adopción del protocolo.
+2. Decidir la adenda que divide el dataset en dos tandas.
+3. Autorizar y ejecutar la tanda 1 (4 episodios), evaluarla y auditarla.
+4. Ejecutar la tanda 2 (46 episodios) y cerrar el dataset.
+5. Calibrar el RBC y elegir una variante.
+6. Fijar la arquitectura del predictor, entrenarlo, elegir en validación y sellarlo todo.
+7. Abrir la prueba, analizar y escribir el artículo.
 
-Siguiente objetivo: construir el runtime mínimo bajo control, preparar EnergyPlus y comprobar 24 intervalos horarios reales en Singapur sin DRL. Luego identificar acciones y mediciones realmente disponibles, conectar Earth y extender el escenario a Guayaquil. No repetir adquisición ni extracción ya verificadas.
+Cada campaña necesita autorización propia. Ningún paso es automático.
 
+### Cómo continuar
 
-## Preparación del primer corte público
+| Quieres trabajar en… | Se puede hoy | Punto de partida |
+|---|---|---|
+| Revisar código o metodología | Sí | [Guía para revisores](GUIA_REVISION.md) |
+| Entender el tratamiento de los datos | Sí, con datos sintéticos | [Datos](DATOS.md), `examples/05_muestras.py` |
+| Programar el predictor | Sí, contra muestras sintéticas. Sin entrenar con ventanas de validación o prueba | [Metodología, apartado 4](METODOLOGIA.md#4-controlador-híbrido) |
+| Construir la imagen de simulación | Sí, sin arrancar el motor | [infra](../infra/README.md) |
+| Generar episodios | No: falta autorización | — |
 
-- F1A y F1B siguen aprobadas. F2A conserva la evidencia histórica: `F2A_LOCAL_PREFLIGHT_PASSED=true`, `F2A_PREFLIGHT_PASSED=true`, `ENGINE_ID_MATCH=true` y `F2A_EXIT_CODE=0`. El checkpoint registró cero contenedores activos; no se repitieron las comprobaciones.
-- La entrega inicial incluye solamente la caracterización de entradas del 29/11/2026, con procedencia y [revisión de derechos](PUBLICACION.md). Quedan fuera los datos, el código y los modelos originales de terceros.
-- El manifiesto público se rehace para el contenido versionado. El ZIP fuente y su manifiesto original permanecen intactos fuera del repositorio.
-- F2B sigue pendiente. La próxima ejecución prevista es de 24 h en Singapur sin DRL; no hay resultados verificados de EnergyPlus, entrenamiento, desempeño comparativo ni ahorro.
+## Corte del 29/11/2026 (histórico)
+
+Al cierre de ese corte solo estaba hecha la caracterización de la carga y los climas. No se había ejecutado EnergyPlus. Esa afirmación describe aquel momento, no el actual. Los [resultados de ese corte](../results/2026-11-29/README.md) se conservan sin cambios.
